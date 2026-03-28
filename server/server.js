@@ -18,7 +18,8 @@ const PROJECT = {
 };
 
 const app = express();
-app.use(cors({ origin: true }));
+// `credentials: true` so browsers allow `fetch(..., { credentials: "include" })` from another origin (e.g. Vite on :5173 → API on :4000).
+app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 
 app.get("/api/health", (_req, res) => {

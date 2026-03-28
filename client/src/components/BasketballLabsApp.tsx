@@ -1680,7 +1680,8 @@ const BasketballLabsApp = () => {
 			// when Supabase session tokens are not attached to cross-origin requests.
 			const res = await fetch(buildApiUrl("/api/labs/basketball/openrouter/chat"), {
 				method: "POST",
-				credentials: "include",
+				// Omit cookies — route is unauthenticated; `include` triggers credentialed CORS and fails if the API omits `Access-Control-Allow-Credentials`.
+				credentials: "omit",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({
 					model: BASKETBALL_COACH_OPENROUTER_MODEL,
@@ -1691,7 +1692,16 @@ const BasketballLabsApp = () => {
 						: {}),
 				}),
 			});
-			const data = await res.json();
+			const raw = await res.text();
+			let data: { success?: boolean; error?: string; content?: string };
+			try {
+				data = raw ? (JSON.parse(raw) as typeof data) : {};
+			} catch {
+				setChatError(
+					`Bad response from API (${res.status}). Is the server running (npm run server) and reachable at your VITE_API_BASE_URL?`
+				);
+				return null;
+			}
 			if (!res.ok || !data.success) {
 				const err = (data.error as string) || `Request failed (${res.status})`;
 				setChatError(err);

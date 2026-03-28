@@ -144,7 +144,7 @@ const BasketballPinAuth = () => {
 			try {
 				const res = await fetch(buildApiUrl("/api/labs/basketball/pin-register"), {
 					method: "POST",
-					credentials: "include",
+					credentials: "omit",
 					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify({ email, pin }),
 				});

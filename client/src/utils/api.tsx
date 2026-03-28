@@ -160,6 +160,40 @@ export const buildApiUrl = (path: string): string => {
 };
 
 /**
+ * When `fetch` throws `TypeError` (mixed content, private-network blocks, DNS, offline, strict CORS).
+ */
+export function describeHoopsRegisterNetworkFailure(): string {
+  const base = determineApiBaseUrl();
+  const healthPath = buildApiUrl("/api/health");
+  const healthUrl = formatHoopsApiUrlForError(healthPath);
+  const bits: string[] = [];
+  if (typeof window !== "undefined" && healthPath.startsWith("/") && window.location.protocol === "https:") {
+    bits.push(
+      "Requests use relative /api on this host; most static https hosts have no API. Set VITE_API_BASE_URL to your Express https origin and redeploy the frontend.",
+    );
+  }
+  if (typeof window !== "undefined" && window.location.protocol === "https:" && base) {
+    try {
+      const u = new URL(base);
+      if (u.protocol === "http:") {
+        bits.push(
+          "Mixed content: this page is https but your API URL uses http — the browser will block it. Use an https:// API URL (TLS in front of Express) in VITE_API_BASE_URL and rebuild.",
+        );
+      }
+      if (isPrivateLanHostname(u.hostname)) {
+        bits.push(
+          "The API URL points at a private LAN IP; a public https site usually cannot reach it. Deploy Express on a public URL (e.g. Railway/Render) and set VITE_API_BASE_URL to that https origin.",
+        );
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+  bits.push(`Verify the server is running: open ${healthUrl} in a new tab (expect JSON {"ok":true}).`);
+  return bits.join(" ");
+}
+
+/**
  * Explains misconfiguration before register/coach calls (production / installed PWA / phone).
  * In Vite dev, relative `/api` is proxied — no message.
  */

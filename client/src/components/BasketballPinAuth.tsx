@@ -7,7 +7,12 @@ import {
 	normalizeFourDigitPin,
 	pinToSupabasePassword,
 } from "../lib/basketballPinAuth";
-import { buildApiUrl, formatHoopsApiUrlForError, getHoopsApiBaseIssueMessage } from "../utils/api";
+import {
+	buildApiUrl,
+	describeHoopsRegisterNetworkFailure,
+	formatHoopsApiUrlForError,
+	getHoopsApiBaseIssueMessage,
+} from "../utils/api";
 import hoopsLoginBg from "../assets/hoops-login-bg.png";
 
 type AuthMode = "signin" | "register";
@@ -150,7 +155,9 @@ const BasketballPinAuth = () => {
 				const registerUrl = buildApiUrl("/api/labs/basketball/pin-register");
 				const res = await fetch(registerUrl, {
 					method: "POST",
-					credentials: "include",
+					// Omit credentials: cross-origin credentialed requests are stricter in production CORS;
+					// pin-register is JSON-only and does not rely on cookies.
+					credentials: "omit",
 					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify({ email, pin }),
 				});
@@ -183,9 +190,7 @@ const BasketballPinAuth = () => {
 				}
 			} catch (e) {
 				if (e instanceof TypeError) {
-					setError(
-						"Could not reach the app server to register. Check your connection and API URL, then try again.",
-					);
+					setError(`Could not reach the Hoops API. ${describeHoopsRegisterNetworkFailure()}`);
 					return;
 				}
 				throw e;

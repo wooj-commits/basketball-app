@@ -6,20 +6,14 @@ const normalizeApiBase = (raw: string | undefined): string => {
   return s.replace(/\/+$/, "");
 };
 
-// Determine the apiBaseURL for the environment
+/**
+ * API origin for fetch() calls. If empty, URLs are relative (`/api/...`) — Vite `server.proxy` / `preview.proxy`
+ * must forward `/api` to the Express app. Set `VITE_API_BASE_URL` (any mode) to call the API directly.
+ */
 export const determineApiBaseUrl = () => {
-  const mode = import.meta.env.MODE;
-  switch (mode) {
-    case "production":
-    case "staging": {
-      const primary = normalizeApiBase(import.meta.env.VITE_API_BASE_URL);
-      if (primary) return primary;
-      // Hoops-only / alternate deploys sometimes omit the standard name; avoids relative /api on static hosts (Vercel SPA → HTML).
-      return normalizeApiBase(import.meta.env.VITE_BASKETBALL_API_BASE_URL);
-    }
-    default:
-      return "";
-  }
+  const primary = normalizeApiBase(import.meta.env.VITE_API_BASE_URL);
+  if (primary) return primary;
+  return normalizeApiBase(import.meta.env.VITE_BASKETBALL_API_BASE_URL);
 };
 
 /** Join API origin and path for fetch (always single slash between base and path). */

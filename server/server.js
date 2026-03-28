@@ -2,7 +2,11 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const { basketballOpenRouterChat } = require("./controllers/basketballLabsController");
+const {
+	basketballOpenRouterChat,
+	basketballPublicConfig,
+	basketballPinRegister,
+} = require("./controllers/basketballLabsController");
 
 const PORT = Number(process.env.PORT) || 4000;
 const PROJECT = {
@@ -30,6 +34,10 @@ app.get("/api/project", (_req, res) => {
 		workbenchProjectId: PROJECT.workbenchProjectId,
 	});
 });
+
+app.get("/api/labs/basketball/public-config", basketballPublicConfig);
+
+app.post("/api/labs/basketball/pin-register", basketballPinRegister);
 
 app.post("/api/labs/basketball/openrouter/chat", basketballOpenRouterChat);
 

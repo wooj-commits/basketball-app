@@ -303,6 +303,95 @@ const basketballOpenRouterChat = async (req, res) => {
 	}
 };
 
+const trimEnv = (v) => (typeof v === "string" ? v.trim() : "");
+
+/**
+ * GET /api/labs/basketball/public-config
+ * Serves Supabase URL + anon key when the Vite build has no VITE_BASKETBALL_* vars.
+ * Never exposes the service role key.
+ */
+const basketballPublicConfig = (_req, res) => {
+	const url = trimEnv(process.env.BASKETBALL_SUPABASE_URL);
+	const anonKey = trimEnv(process.env.BASKETBALL_SUPABASE_ANON_KEY);
+	res.setHeader("Cache-Control", "no-store");
+	if (url && anonKey) {
+		return res.json({ configured: true, url, anonKey });
+	}
+	let reason = "missing_url_and_anon";
+	if (url && !anonKey) reason = "missing_anon_key";
+	else if (!url && anonKey) reason = "missing_url";
+	return res.json({ configured: false, reason });
+};
+
+/** Must match `pinToSupabasePassword` in client/src/lib/basketballPinAuth.ts */
+const HOOPS_PIN_PASSWORD_PREFIX = "HoopsPin1:";
+
+/**
+ * POST /api/labs/basketball/pin-register
+ * Body: { email, pin } — creates a confirmed email user with derived password (service role).
+ */
+const basketballPinRegister = async (req, res) => {
+	const baseUrl = trimEnv(process.env.BASKETBALL_SUPABASE_URL);
+	const serviceKey = trimEnv(process.env.BASKETBALL_SUPABASE_SERVICE_ROLE_KEY);
+	if (!baseUrl || !serviceKey) {
+		return res.status(501).json({
+			code: "ADMIN_UNAVAILABLE",
+			error: "BASKETBALL_SUPABASE_URL and BASKETBALL_SUPABASE_SERVICE_ROLE_KEY must be set on the API.",
+		});
+	}
+	const emailRaw = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+	const pinDigits =
+		typeof req.body?.pin === "string" ? req.body.pin.replace(/\D/g, "").slice(0, 4) : "";
+	if (!emailRaw || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailRaw)) {
+		return res.status(400).json({ error: "Invalid email." });
+	}
+	if (pinDigits.length !== 4) {
+		return res.status(400).json({ error: "PIN must be 4 digits." });
+	}
+	const origin = baseUrl.replace(/\/$/, "");
+	const adminUrl = `${origin}/auth/v1/admin/users`;
+	const password = `${HOOPS_PIN_PASSWORD_PREFIX}${pinDigits}`;
+	try {
+		const r = await fetch(adminUrl, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${serviceKey}`,
+				apikey: serviceKey,
+			},
+			body: JSON.stringify({
+				email: emailRaw,
+				password,
+				email_confirm: true,
+			}),
+		});
+		const j = await r.json().catch(() => ({}));
+		if (!r.ok) {
+			const code = j?.error_code || j?.code;
+			const msg =
+				(typeof j?.msg === "string" && j.msg) ||
+				(typeof j?.message === "string" && j.message) ||
+				(typeof j?.error_description === "string" && j.error_description) ||
+				"Registration failed";
+			if (
+				code === "user_already_exists" ||
+				String(msg).toLowerCase().includes("already been registered") ||
+				String(msg).toLowerCase().includes("already registered")
+			) {
+				return res.status(409).json({ error: "That email already has an account — use Sign in instead." });
+			}
+			return res.status(r.status >= 400 && r.status < 500 ? r.status : 502).json({ error: msg });
+		}
+		return res.json({ ok: true });
+	} catch (e) {
+		return res.status(502).json({
+			error: e && typeof e.message === "string" ? e.message : "Supabase request failed.",
+		});
+	}
+};
+
 module.exports = {
 	basketballOpenRouterChat,
+	basketballPublicConfig,
+	basketballPinRegister,
 };

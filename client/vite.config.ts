@@ -8,4 +8,9 @@ export default defineConfig({
 			"/api": { target: "http://localhost:4000", changeOrigin: true },
 		},
 	},
+	preview: {
+		proxy: {
+			"/api": { target: "http://localhost:4000", changeOrigin: true },
+		},
+	},
 });

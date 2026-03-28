@@ -2,12 +2,14 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig(({ mode }) => {
-	const env = loadEnv(mode, process.cwd(), "VITE_");
+	const env = loadEnv(mode, process.cwd(), ["VITE_", "APP_"]);
 	const apiBase = (
 		env.VITE_API_BASE_URL?.trim() ||
 		env.VITE_BASKETBALL_API_BASE_URL?.trim() ||
 		""
 	).replace(/"/g, "&quot;");
+	const apiProxyTarget =
+		env.APP_API_BASE_URL?.trim() || "http://localhost:4000";
 
 	return {
 	// Relative paths so the production bundle loads inside Capacitor’s WebView (capacitor://).
@@ -26,12 +28,12 @@ export default defineConfig(({ mode }) => {
 	],
 	server: {
 		proxy: {
-			"/api": { target: "http://localhost:4000", changeOrigin: true },
+			"/api": { target: apiProxyTarget, changeOrigin: true },
 		},
 	},
 	preview: {
 		proxy: {
-			"/api": { target: "http://localhost:4000", changeOrigin: true },
+			"/api": { target: apiProxyTarget, changeOrigin: true },
 		},
 	},
 	};

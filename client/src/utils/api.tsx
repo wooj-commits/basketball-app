@@ -1,20 +1,52 @@
-/** Strip trailing slashes so `${base}/api/...` never becomes `//api/...` (Express 404). */
-const normalizeApiBase = (raw: string | undefined): string => {
+function trimEnv(raw: string | undefined): string {
   if (raw === undefined || raw === null) return "";
   const s = String(raw).trim();
   if (s === "" || s === "undefined") return "";
+  return s;
+}
+
+/** Supabase anon key / service JWT is often pasted into VITE_API_BASE_URL by mistake. */
+function looksLikeJwtOrSupabaseKeyBlob(s: string): boolean {
+  const t = s.trim();
+  if (t.startsWith("sb_publishable_") || t.startsWith("sb_secret_")) return true;
+  if (t.length < 50) return false;
+  const parts = t.split(".");
+  if (parts.length < 3) return false;
+  if (/^[A-Za-z0-9_-]+$/.test(parts[0]) && parts[0].startsWith("eyJ")) return true;
+  return false;
+}
+
+/** Strip trailing slashes so `${base}/api/...` never becomes `//api/...` (Express 404). */
+const normalizeApiBase = (raw: string | undefined): string => {
+  const s = trimEnv(raw);
+  if (!s) return "";
+  if (looksLikeJwtOrSupabaseKeyBlob(s)) return "";
   let out = s.replace(/\/+$/, "");
-  // Mis-copy: base must be origin only; paths already include `/api/labs/...`.
   try {
-    const u = new URL(out);
+    const u = new URL(out.includes("://") ? out : `https://${out}`);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+    // Mis-copy: base must be origin only; paths already include `/api/labs/...`.
     if (/^\/api\/?$/.test(u.pathname)) {
       return u.origin.replace(/\/+$/, "");
     }
+    if (u.pathname === "/" || u.pathname === "") {
+      return u.origin.replace(/\/+$/, "");
+    }
+    return u.origin.replace(/\/+$/, "");
   } catch {
-    out = out.replace(/\/api\/?$/i, "");
+    return "";
   }
-  return out.replace(/\/+$/, "");
 };
+
+/** Safe text for errors (never echo JWTs pasted as “URL”). */
+export function formatHoopsApiUrlForError(url: string): string {
+  const t = url.trim();
+  if (looksLikeJwtOrSupabaseKeyBlob(t) || /eyJ[A-Za-z0-9_-]+\.eyJ/.test(t)) {
+    return "(invalid — VITE_API_BASE_URL is probably set to your Supabase anon key; use your Express API URL instead)";
+  }
+  if (t.length > 96) return `${t.slice(0, 40)}…${t.slice(-28)}`;
+  return t;
+}
 
 /** True for normal browser tabs; false for Capacitor (`capacitor:`), `file:`, etc. */
 function isHttpOrHttpsPage(): boolean {
@@ -134,6 +166,11 @@ export const buildApiUrl = (path: string): string => {
 export function getHoopsApiBaseIssueMessage(): string | null {
   if (import.meta.env.DEV && isHttpOrHttpsPage()) return null;
   if (typeof window === "undefined") return null;
+  const rawApi = trimEnv(import.meta.env.VITE_API_BASE_URL);
+  const rawBbApi = trimEnv(import.meta.env.VITE_BASKETBALL_API_BASE_URL);
+  if (looksLikeJwtOrSupabaseKeyBlob(rawApi) || looksLikeJwtOrSupabaseKeyBlob(rawBbApi)) {
+    return "VITE_API_BASE_URL (or VITE_BASKETBALL_API_BASE_URL) is set to a JWT or Supabase key. That must be your Express API origin only (e.g. https://your-hoops-api.railway.app). Put the Supabase anon key in VITE_BASKETBALL_SUPABASE_ANON_KEY, not in VITE_API_BASE_URL. Update hosting env vars, rebuild, redeploy.";
+  }
   const base = determineApiBaseUrl();
   const { protocol, hostname } = window.location;
 

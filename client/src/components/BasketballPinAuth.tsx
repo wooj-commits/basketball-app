@@ -7,7 +7,7 @@ import {
 	normalizeFourDigitPin,
 	pinToSupabasePassword,
 } from "../lib/basketballPinAuth";
-import { buildApiUrl, getHoopsApiBaseIssueMessage } from "../utils/api";
+import { buildApiUrl, formatHoopsApiUrlForError, getHoopsApiBaseIssueMessage } from "../utils/api";
 import hoopsLoginBg from "../assets/hoops-login-bg.png";
 
 type AuthMode = "signin" | "register";
@@ -173,7 +173,7 @@ const BasketballPinAuth = () => {
 							);
 						}
 						throw new Error(
-							`Nothing answered at ${registerUrl} (404). Run npm run server (port 4000). From another device set VITE_API_BASE_URL=http://YOUR_COMPUTER_LAN_IP:4000, rebuild, and clear PWA cache if needed.`,
+							`Nothing answered at ${formatHoopsApiUrlForError(registerUrl)} (404). Run npm run server (port 4000). For production, set VITE_API_BASE_URL to your deployed Express origin (not your Supabase key), rebuild, and clear PWA cache if needed.`,
 						);
 					}
 					const msg =

@@ -36,7 +36,7 @@ import {
 	pickDailyHoopsImprovementTips,
 	type HoopsTipCategoryKey,
 } from "../lib/hoopsWinTactics";
-import { buildApiUrl } from "../utils/api";
+import { buildApiUrl, getHoopsApiBaseIssueMessage } from "../utils/api";
 import {
 	ensureBasketballSupabaseRuntimeConfig,
 	getBasketballSupabase,
@@ -2213,9 +2213,28 @@ const BasketballLabsApp = () => {
 		return <BasketballPinAuth />;
 	}
 
+	const hoopsProdApiWarning =
+		import.meta.env.PROD && typeof window !== "undefined" ? getHoopsApiBaseIssueMessage() : null;
+
 	return (
 		<div style={{ background: HOOPS_PAGE_BG, minHeight: "100dvh", color: "#e2e8f0" }}>
 			<div style={{ ...shellStyle, padding: shellPadding }}>
+				{hoopsProdApiWarning ? (
+					<div
+						className="small mb-2 p-2"
+						style={{
+							background: "rgba(248, 113, 113, 0.22)",
+							borderRadius: 12,
+							color: "#fecaca",
+							...(activeTab === "new-game"
+								? { marginTop: "calc(env(safe-area-inset-top, 0px) + 4px)" }
+								: {}),
+						}}
+						role="alert"
+					>
+						{hoopsProdApiWarning}
+					</div>
+				) : null}
 				{dbError && (
 					<div
 						className="small mb-2 p-2"

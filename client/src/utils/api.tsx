@@ -3,13 +3,56 @@ const normalizeApiBase = (raw: string | undefined): string => {
   if (raw === undefined || raw === null) return "";
   const s = String(raw).trim();
   if (s === "" || s === "undefined") return "";
-  return s.replace(/\/+$/, "");
+  let out = s.replace(/\/+$/, "");
+  // Mis-copy: base must be origin only; paths already include `/api/labs/...`.
+  try {
+    const u = new URL(out);
+    if (/^\/api\/?$/.test(u.pathname)) {
+      return u.origin.replace(/\/+$/, "");
+    }
+  } catch {
+    out = out.replace(/\/api\/?$/i, "");
+  }
+  return out.replace(/\/+$/, "");
 };
+
+/** True for normal browser tabs; false for Capacitor (`capacitor:`), `file:`, etc. */
+function isHttpOrHttpsPage(): boolean {
+  if (typeof window === "undefined") return true;
+  const p = window.location.protocol;
+  return p === "http:" || p === "https:";
+}
 
 function metaApiBase(): string {
   if (typeof document === "undefined") return "";
   const v = document.querySelector('meta[name="hoops-api-base"]')?.getAttribute("content")?.trim();
   return normalizeApiBase(v);
+}
+
+/** Optional runtime override (e.g. inject in index.html after deploy without rebuilding). */
+function runtimeWindowApiBase(): string {
+  if (typeof window === "undefined") return "";
+  const w = window as Window & { __HOOPS_API_BASE__?: string };
+  return normalizeApiBase(w.__HOOPS_API_BASE__);
+}
+
+function isLikelyStaticFrontendHost(hostname: string): boolean {
+  const h = hostname.toLowerCase();
+  return (
+    h.endsWith(".vercel.app") ||
+    h.endsWith(".netlify.app") ||
+    h.endsWith(".github.io") ||
+    h.endsWith(".pages.dev") ||
+    h.endsWith(".web.app") ||
+    h.endsWith(".cloudfront.net")
+  );
+}
+
+function isPrivateLanHostname(hostname: string): boolean {
+  if (hostname === "localhost" || hostname === "127.0.0.1") return false;
+  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(hostname)) return true;
+  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname)) return true;
+  return /^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(hostname);
 }
 
 /**
@@ -24,17 +67,10 @@ function inferHttpSameHostApiBase(): string {
   if (hostname === "localhost" || hostname === "127.0.0.1") {
     return `http://${hostname}:4000`;
   }
-  if (/^(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})$/.test(hostname)) {
+  if (isPrivateLanHostname(hostname)) {
     return `http://${hostname}:4000`;
   }
   return "";
-}
-
-function isPrivateLanHostname(hostname: string): boolean {
-  if (hostname === "localhost" || hostname === "127.0.0.1") return false;
-  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(hostname)) return true;
-  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname)) return true;
-  return /^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(hostname);
 }
 
 /**
@@ -63,9 +99,9 @@ function adjustLocalhostApiBaseForDevice(fromEnv: string): string {
  * deploys, or `hoops-api-base` meta in index.html, or rely on same-host :4000 inference (HTTP only).
  */
 export const determineApiBaseUrl = () => {
-  // Same as Spark Workbench client: Vite dev always uses relative `/api/...` and vite.config proxy
-  // to Express (see APP_API_BASE_URL). Avoids pin-register 404 when absolute :4000 URLs bypass dev.
-  if (import.meta.env.DEV) {
+  // Workbench: Vite dev + real browser → relative `/api/...` + server.proxy (APP_API_BASE_URL).
+  // Capacitor / file / custom schemes must use an absolute API origin (baked VITE_* or meta), never `/api` on that origin (404).
+  if (import.meta.env.DEV && isHttpOrHttpsPage()) {
     return "";
   }
   const fromEnv =
@@ -75,6 +111,11 @@ export const determineApiBaseUrl = () => {
   if (adjustedEnv) return adjustedEnv;
   const fromMeta = metaApiBase();
   if (fromMeta) return adjustLocalhostApiBaseForDevice(fromMeta);
+  const fromWindow = runtimeWindowApiBase();
+  if (fromWindow) return adjustLocalhostApiBaseForDevice(fromWindow);
+  if (!isHttpOrHttpsPage()) {
+    return "";
+  }
   return inferHttpSameHostApiBase();
 };
 
@@ -91,14 +132,18 @@ export const buildApiUrl = (path: string): string => {
  * In Vite dev, relative `/api` is proxied — no message.
  */
 export function getHoopsApiBaseIssueMessage(): string | null {
-  if (import.meta.env.DEV) return null;
+  if (import.meta.env.DEV && isHttpOrHttpsPage()) return null;
   if (typeof window === "undefined") return null;
   const base = determineApiBaseUrl();
   const { protocol, hostname } = window.location;
 
+  if (protocol !== "http:" && protocol !== "https:" && !base) {
+    return "This WebView uses a custom URL scheme (e.g. Capacitor). Set VITE_API_BASE_URL in client/.env to your API (use your computer’s LAN IP and port 4000, e.g. http://192.168.1.10:4000, not localhost on a phone), run npm run build, then cap sync / reinstall.";
+  }
+
   if (protocol === "https:") {
     if (!base) {
-      return "This install uses HTTPS but no API URL was baked in. Add VITE_API_BASE_URL=https://your-api.example.com to client/.env, run npm run build, then reinstall or hard-refresh the app (clear site data if needed).";
+      return "Production (HTTPS): no API origin in this build. Add VITE_API_BASE_URL (full URL of your Express API, e.g. https://hoops-api.railway.app) to your host’s build environment (Vercel/Netlify: Project Settings → Environment Variables → Production), then trigger a new deploy. Local: put it in client/.env.production and run npm run build.";
     }
     try {
       const u = new URL(base);
@@ -107,6 +152,12 @@ export function getHoopsApiBaseIssueMessage(): string | null {
       }
       if (u.protocol !== "https:") {
         return "This page is HTTPS but VITE_API_BASE_URL uses http://. Browsers block that. Serve the API over HTTPS or use an https:// API URL in client/.env and rebuild.";
+      }
+      if (
+        u.origin === window.location.origin &&
+        isLikelyStaticFrontendHost(window.location.hostname)
+      ) {
+        return "VITE_API_BASE_URL points at this static site’s origin. Static hosts do not serve POST /api/labs/basketball/pin-register. Set VITE_API_BASE_URL to your separate Express API URL (deploy the server/ folder), rebuild the client, and redeploy.";
       }
     } catch {
       return null;

@@ -166,8 +166,14 @@ const BasketballPinAuth = () => {
 				}
 				if (!res.ok) {
 					if (res.status === 404) {
+						const ct = (res.headers.get("content-type") || "").toLowerCase();
+						if (ct.includes("text/html")) {
+							throw new Error(
+								"Hoops API (404): this page is not your Express server (often static hosting or Capacitor without an API URL). Set VITE_API_BASE_URL to your API origin (e.g. http://YOUR_LAN_IP:4000), run npm run build, reinstall or clear site data. For Vite dev, run npm run server and npm run client together (proxy uses APP_API_BASE_URL, default port 4000).",
+							);
+						}
 						throw new Error(
-							`Nothing answered at ${registerUrl} (404). Run npm run server in the project (port 4000). From another device use http://YOUR_COMPUTER_LAN_IP:4000 — set VITE_API_BASE_URL in client/.env to that URL and rebuild. If you use an installed PWA, uninstall it or clear site data after rebuilding so the old bundle is not cached.`,
+							`Nothing answered at ${registerUrl} (404). Run npm run server (port 4000). From another device set VITE_API_BASE_URL=http://YOUR_COMPUTER_LAN_IP:4000, rebuild, and clear PWA cache if needed.`,
 						);
 					}
 					const msg =
@@ -301,6 +307,8 @@ const BasketballPinAuth = () => {
 		}
 	};
 
+	const prodApiConfigHint = import.meta.env.PROD ? getHoopsApiBaseIssueMessage() : null;
+
 	const tabBtn = (m: AuthMode, label: string) => {
 		const active = mode === m;
 		return (
@@ -341,6 +349,23 @@ const BasketballPinAuth = () => {
 				boxSizing: "border-box",
 			}}
 		>
+			{prodApiConfigHint ? (
+				<div
+					role="alert"
+					style={{
+						margin: "0.75rem 1rem 0",
+						padding: "0.75rem 1rem",
+						borderRadius: 12,
+						background: "rgba(248, 113, 113, 0.2)",
+						color: "#fecaca",
+						fontSize: "0.85rem",
+						lineHeight: 1.5,
+						fontFamily: HOOPS_HERO_UI_FONT,
+					}}
+				>
+					{prodApiConfigHint}
+				</div>
+			) : null}
 			<div
 				aria-hidden
 				style={{

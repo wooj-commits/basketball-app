@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { Button, Form, Modal, Spinner } from "react-bootstrap";
 import type { LucideIcon } from "lucide-react";
@@ -47,6 +47,7 @@ import {
 import { formatHoopsAccountLabel, isHoopsPinSessionUser } from "../lib/basketballPinAuth";
 import BasketballPinAuth from "./BasketballPinAuth";
 import basketballLabsHero from "../assets/basketball-labs-hero.webp";
+import clickboardImg from "../assets/clickboard.png";
 
 const BASKETBALL_SUPABASE_REQUIRED_MSG =
 	"Hoops could not load Supabase settings. Either set VITE_BASKETBALL_SUPABASE_URL and VITE_BASKETBALL_SUPABASE_ANON_KEY for the client build, or set BASKETBALL_SUPABASE_URL, BASKETBALL_SUPABASE_ANON_KEY, and BASKETBALL_SUPABASE_SERVICE_ROLE_KEY on your API (GET /api/labs/basketball/public-config). For static hosting (e.g. Vercel) with a separate API, set VITE_API_BASE_URL or VITE_BASKETBALL_API_BASE_URL to the API origin on the frontend build, and add this site to CORS_ORIGINS on the server. Run server/migrations/basketball_hoops_supabase.sql, enable Email (Auth → Providers), and restart the API (see server/.env.example).";
@@ -644,114 +645,49 @@ const shellStyle: React.CSSProperties = {
 
 type HoopsTab = "home" | "new-game" | "games" | "coach" | "profile";
 
-/** Empty-state red orb + ball (Home + Game History). */
+/** Main shell scrolls with the window; reset after tab changes / bottom-nav taps (incl. same tab). */
+function scrollHoopsShellToTop() {
+	if (typeof window === "undefined") return;
+	window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+	document.documentElement.scrollTop = 0;
+	document.body.scrollTop = 0;
+}
+
+/** Empty-state graphic size (Home + Game History) — matches prior red orb footprint. */
 const HOOPS_EMPTY_BALL_SCALE = 0.8;
 const HOOPS_EMPTY_OUTER_PX = Math.round(128 * HOOPS_EMPTY_BALL_SCALE);
-const HOOPS_EMPTY_INNER_BALL_PX = Math.round(56 * HOOPS_EMPTY_BALL_SCALE);
-const HOOPS_EMPTY_FLAME_BADGE_PX = Math.round(30 * HOOPS_EMPTY_BALL_SCALE);
-const HOOPS_EMPTY_FLAME_ICON_PX = Math.round(17 * HOOPS_EMPTY_BALL_SCALE);
 const HOOPS_EMPTY_GRAPHIC_GAP_BELOW = Math.round(22 * HOOPS_EMPTY_BALL_SCALE);
-const HOOPS_EMPTY_FLAME_BADGE_BOTTOM = Math.round(8 * HOOPS_EMPTY_BALL_SCALE);
 
 /** Empty game list — Game History tab and Home “Last 3 games”. */
 function HoopsGameHistoryEmptyState({ className = "mb-3" }: { className?: string } = {}) {
-	const ballGradId = `hoops-gh-ball-${useId().replace(/:/g, "")}`;
 	return (
 		<div className={`d-flex flex-column align-items-center text-center ${className}`.trim()}>
 			<div
 				style={{
-					position: "relative",
 					width: HOOPS_EMPTY_OUTER_PX,
 					height: HOOPS_EMPTY_OUTER_PX,
 					marginBottom: HOOPS_EMPTY_GRAPHIC_GAP_BELOW,
 					flexShrink: 0,
+					display: "flex",
+					alignItems: "center",
+					justifyContent: "center",
 				}}
 			>
-				<div
+				<img
+					src={clickboardImg}
+					alt=""
+					width={HOOPS_EMPTY_OUTER_PX}
+					height={HOOPS_EMPTY_OUTER_PX}
+					decoding="async"
+					draggable={false}
 					style={{
-						width: "100%",
-						height: "100%",
-						borderRadius: "50%",
-						background:
-							"radial-gradient(circle at 40% 34%, #fb7185 0%, #e11d48 26%, #b91c1c 52%, #450a0a 82%, #0a0505 100%)",
-						boxShadow:
-							"0 14px 40px rgba(185, 28, 28, 0.42), inset 0 1px 0 rgba(255,255,255,0.08)",
+						display: "block",
+						width: HOOPS_EMPTY_OUTER_PX,
+						height: HOOPS_EMPTY_OUTER_PX,
+						objectFit: "contain",
+						filter: "drop-shadow(0 10px 28px rgba(0,0,0,0.45))",
 					}}
 				/>
-				<div
-					style={{
-						position: "absolute",
-						left: "50%",
-						top: "50%",
-						transform: "translate(-50%, -50%)",
-					}}
-				>
-					<svg width={HOOPS_EMPTY_INNER_BALL_PX} height={HOOPS_EMPTY_INNER_BALL_PX} viewBox="0 0 48 48" aria-hidden>
-						<defs>
-							<radialGradient id={ballGradId} cx="35%" cy="30%" r="70%">
-								<stop offset="0%" stopColor="#fdba74" />
-								<stop offset="55%" stopColor="#ea580c" />
-								<stop offset="100%" stopColor="#9a3412" />
-							</radialGradient>
-						</defs>
-						<circle cx="24" cy="24" r="22" fill={`url(#${ballGradId})`} />
-						<path
-							d="M24 2c0 0-9 9.5-9 22s9 22 9 22"
-							fill="none"
-							stroke="#0f172a"
-							strokeWidth="1.35"
-							strokeLinecap="round"
-							opacity={0.5}
-						/>
-						<path
-							d="M24 2c0 0 9 9.5 9 22s-9 22-9 22"
-							fill="none"
-							stroke="#0f172a"
-							strokeWidth="1.35"
-							strokeLinecap="round"
-							opacity={0.5}
-						/>
-						<ellipse
-							cx="24"
-							cy="24"
-							rx="22"
-							ry="7.5"
-							fill="none"
-							stroke="#0f172a"
-							strokeWidth="1.1"
-							opacity={0.45}
-						/>
-						<ellipse
-							cx="24"
-							cy="24"
-							rx="7.5"
-							ry="22"
-							fill="none"
-							stroke="#0f172a"
-							strokeWidth="1.1"
-							opacity={0.45}
-						/>
-					</svg>
-				</div>
-				<div
-					style={{
-						position: "absolute",
-						right: 0,
-						bottom: HOOPS_EMPTY_FLAME_BADGE_BOTTOM,
-						width: HOOPS_EMPTY_FLAME_BADGE_PX,
-						height: HOOPS_EMPTY_FLAME_BADGE_PX,
-						borderRadius: "50%",
-						background: "linear-gradient(160deg, #fff7ed 0%, #fde68a 35%, #fbbf24 70%, #ea580c 100%)",
-						border: "2px solid #f97316",
-						display: "flex",
-						alignItems: "center",
-						justifyContent: "center",
-						boxShadow: "0 3px 11px rgba(0,0,0,0.45)",
-					}}
-					aria-hidden
-				>
-					<Flame size={HOOPS_EMPTY_FLAME_ICON_PX} color="#9a3412" fill="#fbbf24" strokeWidth={2} />
-				</div>
 			</div>
 			<h3
 				className="mb-2"
@@ -1326,10 +1262,15 @@ const BasketballLabsApp = () => {
 	/** Tab user was on before opening New game — back arrow returns here. */
 	const tabBeforeNewGameRef = useRef<HoopsTab>("home");
 	const openNewGameTab = useCallback(() => {
+		scrollHoopsShellToTop();
 		if (activeTab !== "new-game") {
 			tabBeforeNewGameRef.current = activeTab;
 		}
 		setActiveTab("new-game");
+	}, [activeTab]);
+
+	useEffect(() => {
+		scrollHoopsShellToTop();
 	}, [activeTab]);
 
 	useEffect(() => {
@@ -3151,34 +3092,6 @@ const BasketballLabsApp = () => {
 								winRatePct={profileAggregates.winRatePct}
 							/>
 
-							<section aria-label="Account">
-								<h3 style={hoopsListSectionHeadingStyle}>
-									<UserRound
-										size={14}
-										strokeWidth={1.3}
-										className="flex-shrink-0"
-										color="#94a3b8"
-										aria-hidden
-									/>
-									Account
-								</h3>
-								<div style={{ ...hoopsCard(), marginBottom: 0 }}>
-									<p className="small mb-3 mt-0" style={{ color: "#94a3b8", lineHeight: 1.5 }}>
-										Signed in as{" "}
-										<span style={{ color: "#e2e8f0", fontWeight: 600 }}>{hoopsAccountLabel}</span> (email +
-										PIN). Only your games are stored for this account.
-									</p>
-									<Button
-										variant="outline-light"
-										size="sm"
-										style={{ borderRadius: 10, borderColor: "rgba(248,250,252,0.2)", color: "#e2e8f0" }}
-										onClick={() => void signOutHoops()}
-									>
-										Sign out
-									</Button>
-								</div>
-							</section>
-
 							<section aria-label="Season averages">
 								<h3 style={hoopsListSectionHeadingStyle}>
 									<BarChart3
@@ -3347,6 +3260,34 @@ const BasketballLabsApp = () => {
 									{profileBackupRow}
 								</div>
 							</section>
+
+							<section aria-label="Account">
+								<h3 style={hoopsListSectionHeadingStyle}>
+									<UserRound
+										size={14}
+										strokeWidth={1.3}
+										className="flex-shrink-0"
+										color="#94a3b8"
+										aria-hidden
+									/>
+									Account
+								</h3>
+								<div style={{ ...hoopsCard(), marginBottom: 0 }}>
+									<p className="small mb-3 mt-0" style={{ color: "#94a3b8", lineHeight: 1.5 }}>
+										Signed in as{" "}
+										<span style={{ color: "#e2e8f0", fontWeight: 600 }}>{hoopsAccountLabel}</span> (email +
+										PIN). Only your games are stored for this account.
+									</p>
+									<Button
+										variant="outline-light"
+										size="sm"
+										style={{ borderRadius: 10, borderColor: "rgba(248,250,252,0.2)", color: "#e2e8f0" }}
+										onClick={() => void signOutHoops()}
+									>
+										Sign out
+									</Button>
+								</div>
+							</section>
 						</div>
 					</>
 				)}
@@ -3381,7 +3322,10 @@ const BasketballLabsApp = () => {
 				>
 						<button
 							type="button"
-							onClick={() => setActiveTab("home")}
+							onClick={() => {
+								scrollHoopsShellToTop();
+								setActiveTab("home");
+							}}
 							style={{
 								flex: 1,
 								display: "flex",
@@ -3409,7 +3353,10 @@ const BasketballLabsApp = () => {
 						</button>
 						<button
 							type="button"
-							onClick={() => setActiveTab("games")}
+							onClick={() => {
+								scrollHoopsShellToTop();
+								setActiveTab("games");
+							}}
 							style={{
 								flex: 1,
 								display: "flex",
@@ -3491,7 +3438,10 @@ const BasketballLabsApp = () => {
 						</button>
 						<button
 							type="button"
-							onClick={() => setActiveTab("coach")}
+							onClick={() => {
+								scrollHoopsShellToTop();
+								setActiveTab("coach");
+							}}
 							style={{
 								flex: 1,
 								display: "flex",
@@ -3519,7 +3469,10 @@ const BasketballLabsApp = () => {
 						</button>
 						<button
 							type="button"
-							onClick={() => setActiveTab("profile")}
+							onClick={() => {
+								scrollHoopsShellToTop();
+								setActiveTab("profile");
+							}}
 							style={{
 								flex: 1,
 								display: "flex",

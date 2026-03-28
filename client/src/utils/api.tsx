@@ -6,14 +6,43 @@ const normalizeApiBase = (raw: string | undefined): string => {
   return s.replace(/\/+$/, "");
 };
 
+function metaApiBase(): string {
+  if (typeof document === "undefined") return "";
+  const v = document.querySelector('meta[name="hoops-api-base"]')?.getAttribute("content")?.trim();
+  return normalizeApiBase(v);
+}
+
 /**
- * API origin for fetch() calls. If empty, URLs are relative (`/api/...`) — Vite `server.proxy` / `preview.proxy`
- * must forward `/api` to the Express app. Set `VITE_API_BASE_URL` (any mode) to call the API directly.
+ * When the UI is opened over plain HTTP on this machine or your LAN, assume the Express API
+ * listens on port 4000 on the same host. Fixes “Registration failed (404)” when `dist/` is
+ * served by a static server (no `/api` proxy). Only `http:` pages (not https) to avoid mixed-content blocks.
+ */
+function inferHttpSameHostApiBase(): string {
+  if (typeof window === "undefined") return "";
+  const { protocol, hostname } = window.location;
+  if (protocol !== "http:") return "";
+  if (hostname === "localhost" || hostname === "127.0.0.1") {
+    return `http://${hostname}:4000`;
+  }
+  if (/^(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})$/.test(hostname)) {
+    return `http://${hostname}:4000`;
+  }
+  return "";
+}
+
+/**
+ * API origin for fetch() calls. If empty, URLs are relative (`/api/...`) — Vite `server.proxy` /
+ * `preview.proxy` must forward `/api` to Express. Set `VITE_API_BASE_URL` for production HTTPS
+ * deploys, or `hoops-api-base` meta in index.html, or rely on same-host :4000 inference (HTTP only).
  */
 export const determineApiBaseUrl = () => {
-  const primary = normalizeApiBase(import.meta.env.VITE_API_BASE_URL);
-  if (primary) return primary;
-  return normalizeApiBase(import.meta.env.VITE_BASKETBALL_API_BASE_URL);
+  const fromEnv =
+    normalizeApiBase(import.meta.env.VITE_API_BASE_URL) ||
+    normalizeApiBase(import.meta.env.VITE_BASKETBALL_API_BASE_URL);
+  if (fromEnv) return fromEnv;
+  const fromMeta = metaApiBase();
+  if (fromMeta) return fromMeta;
+  return inferHttpSameHostApiBase();
 };
 
 /** Join API origin and path for fetch (always single slash between base and path). */

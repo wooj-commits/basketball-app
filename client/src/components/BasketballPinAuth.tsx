@@ -159,6 +159,11 @@ const BasketballPinAuth = () => {
 					return;
 				}
 				if (!res.ok) {
+					if (res.status === 404) {
+						throw new Error(
+							"Could not reach the Hoops API (404). If you opened a static build or installed the web app, set VITE_API_BASE_URL to your API server when you build, or set the hoops-api-base meta in index.html. The API must expose POST /api/labs/basketball/pin-register (run npm run server on port 4000).",
+						);
+					}
 					const msg =
 						(typeof body.error === "string" && body.error) ||
 						`Registration failed (${res.status})`;

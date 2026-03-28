@@ -166,11 +166,6 @@ export const buildApiUrl = (path: string): string => {
 export function getHoopsApiBaseIssueMessage(): string | null {
   if (import.meta.env.DEV && isHttpOrHttpsPage()) return null;
   if (typeof window === "undefined") return null;
-  const rawApi = trimEnv(import.meta.env.VITE_API_BASE_URL);
-  const rawBbApi = trimEnv(import.meta.env.VITE_BASKETBALL_API_BASE_URL);
-  if (looksLikeJwtOrSupabaseKeyBlob(rawApi) || looksLikeJwtOrSupabaseKeyBlob(rawBbApi)) {
-    return "VITE_API_BASE_URL (or VITE_BASKETBALL_API_BASE_URL) is set to a JWT or Supabase key. That must be your Express API origin only (e.g. https://your-hoops-api.railway.app). Put the Supabase anon key in VITE_BASKETBALL_SUPABASE_ANON_KEY, not in VITE_API_BASE_URL. Update hosting env vars, rebuild, redeploy.";
-  }
   const base = determineApiBaseUrl();
   const { protocol, hostname } = window.location;
 

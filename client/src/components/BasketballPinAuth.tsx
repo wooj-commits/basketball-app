@@ -164,7 +164,20 @@ const BasketballPinAuth = () => {
 				const body = (await res.json().catch(() => ({}))) as {
 					code?: string;
 					error?: string;
+					message?: string;
+					hint?: string;
 				};
+				const supaMsg = typeof body.message === "string" ? body.message : "";
+				if (
+					!res.ok &&
+					(supaMsg.includes("No API key found") ||
+						(typeof body.hint === "string" && body.hint.includes("apikey")))
+				) {
+					setError(
+						"That response is from Supabase, not your Hoops API: VITE_API_BASE_URL is probably set to your *.supabase.co project URL. It must be the URL of your Express server (deploy server/). Keep the Supabase project URL only in VITE_BASKETBALL_SUPABASE_URL, rebuild, and redeploy.",
+					);
+					return;
+				}
 				if (res.status === 501 && body.code === "ADMIN_UNAVAILABLE") {
 					setError(
 						"Hoops sign-up runs on your API server (no confirmation email, and public “Email sign-ups” can stay off in Supabase). Add BASKETBALL_SUPABASE_URL and BASKETBALL_SUPABASE_SERVICE_ROLE_KEY to server/.env for the same Hoops project as VITE_BASKETBALL_*, restart the API, and try again.",

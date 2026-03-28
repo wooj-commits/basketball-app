@@ -5,6 +5,11 @@ function trimEnv(raw: string | undefined): string {
   return s;
 }
 
+/** Hoops Express lives on your own host; *.supabase.co is the DB/Auth API, not pin-register. */
+function isSupabaseProjectHost(hostname: string): boolean {
+  return hostname.toLowerCase().endsWith(".supabase.co");
+}
+
 /** Supabase anon key / service JWT is often pasted into VITE_API_BASE_URL by mistake. */
 function looksLikeJwtOrSupabaseKeyBlob(s: string): boolean {
   const t = s.trim();
@@ -25,6 +30,7 @@ const normalizeApiBase = (raw: string | undefined): string => {
   try {
     const u = new URL(out.includes("://") ? out : `https://${out}`);
     if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+    if (isSupabaseProjectHost(u.hostname)) return "";
     // Mis-copy: base must be origin only; paths already include `/api/labs/...`.
     if (/^\/api\/?$/.test(u.pathname)) {
       return u.origin.replace(/\/+$/, "");
@@ -200,6 +206,12 @@ export function describeHoopsRegisterNetworkFailure(): string {
 export function getHoopsApiBaseIssueMessage(): string | null {
   if (import.meta.env.DEV && isHttpOrHttpsPage()) return null;
   if (typeof window === "undefined") return null;
+  const rawApiBase =
+    trimEnv(import.meta.env.VITE_API_BASE_URL) ||
+    trimEnv(import.meta.env.VITE_BASKETBALL_API_BASE_URL);
+  if (/supabase\.co/i.test(rawApiBase)) {
+    return "VITE_API_BASE_URL must be your Express (Node) server URL where you deployed server/, not https://….supabase.co. Supabase’s URL belongs only in VITE_BASKETBALL_SUPABASE_URL. Fix the env var, rebuild, and redeploy the frontend.";
+  }
   const base = determineApiBaseUrl();
   const { protocol, hostname } = window.location;
 

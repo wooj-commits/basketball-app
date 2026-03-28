@@ -30,6 +30,33 @@ function inferHttpSameHostApiBase(): string {
   return "";
 }
 
+function isPrivateLanHostname(hostname: string): boolean {
+  if (hostname === "localhost" || hostname === "127.0.0.1") return false;
+  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(hostname)) return true;
+  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname)) return true;
+  return /^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(hostname);
+}
+
+/**
+ * If `.env` says `http://localhost:4000` but the page is opened from another device via your LAN IP
+ * (e.g. iPhone at http://192.168.1.10:5173), `localhost` would target the phone — use the page hostname instead.
+ */
+function adjustLocalhostApiBaseForDevice(fromEnv: string): string {
+  const normalized = normalizeApiBase(fromEnv);
+  if (!normalized || typeof window === "undefined") return normalized;
+  let envHost = "";
+  try {
+    envHost = new URL(normalized).hostname;
+  } catch {
+    return normalized;
+  }
+  if (envHost !== "localhost" && envHost !== "127.0.0.1") return normalized;
+  const pageHost = window.location.hostname;
+  if (pageHost === "localhost" || pageHost === "127.0.0.1") return normalized;
+  if (!isPrivateLanHostname(pageHost)) return normalized;
+  return `http://${pageHost}:4000`;
+}
+
 /**
  * API origin for fetch() calls. If empty, URLs are relative (`/api/...`) — Vite `server.proxy` /
  * `preview.proxy` must forward `/api` to Express. Set `VITE_API_BASE_URL` for production HTTPS
@@ -39,9 +66,10 @@ export const determineApiBaseUrl = () => {
   const fromEnv =
     normalizeApiBase(import.meta.env.VITE_API_BASE_URL) ||
     normalizeApiBase(import.meta.env.VITE_BASKETBALL_API_BASE_URL);
-  if (fromEnv) return fromEnv;
+  const adjustedEnv = adjustLocalhostApiBaseForDevice(fromEnv);
+  if (adjustedEnv) return adjustedEnv;
   const fromMeta = metaApiBase();
-  if (fromMeta) return fromMeta;
+  if (fromMeta) return adjustLocalhostApiBaseForDevice(fromMeta);
   return inferHttpSameHostApiBase();
 };
 

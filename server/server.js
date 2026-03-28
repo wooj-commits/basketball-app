@@ -9,6 +9,8 @@ const {
 } = require("./controllers/basketballLabsController");
 
 const PORT = Number(process.env.PORT) || 4000;
+/** Listen on all interfaces so phones on the same Wi‑Fi can reach http://YOUR_LAN_IP:4000 */
+const HOST = process.env.HOST || "0.0.0.0";
 const PROJECT = {
   "name": "Basketball App",
   "slug": "basketball-app",
@@ -44,6 +46,6 @@ app.post("/api/labs/basketball/openrouter/chat", basketballOpenRouterChat);
 
 app.use((_req, res) => res.status(404).json({ error: "Not found" }));
 
-app.listen(PORT, () => {
-	console.log(`[basketball-app-server] http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+	console.log(`[basketball-app-server] listening on http://localhost:${PORT} (also http://<this-machine-LAN-ip>:${PORT} when HOST=${HOST})`);
 });

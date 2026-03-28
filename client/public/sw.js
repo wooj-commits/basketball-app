@@ -1,4 +1,4 @@
-/* Minimal service worker — enables “Install app” / PWA install prompts on Chromium; no offline caching. */
+/* Hoops SW v2 — bump when debugging cached API URL issues. Minimal SW for installability; no offline cache. */
 self.addEventListener("install", (event) => {
 	event.waitUntil(self.skipWaiting());
 });

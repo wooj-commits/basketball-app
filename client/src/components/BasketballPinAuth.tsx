@@ -7,7 +7,7 @@ import {
 	normalizeFourDigitPin,
 	pinToSupabasePassword,
 } from "../lib/basketballPinAuth";
-import { buildApiUrl } from "../utils/api";
+import { buildApiUrl, getHoopsApiBaseIssueMessage } from "../utils/api";
 import hoopsLoginBg from "../assets/hoops-login-bg.png";
 
 type AuthMode = "signin" | "register";
@@ -136,15 +136,21 @@ const BasketballPinAuth = () => {
 			setError("PINs do not match.");
 			return;
 		}
+		const apiMisconfig = getHoopsApiBaseIssueMessage();
+		if (apiMisconfig) {
+			setError(apiMisconfig);
+			return;
+		}
 		setBusy(true);
 		try {
 			const sb = getBasketballSupabase();
 			const password = pinToSupabasePassword(pin);
 
 			try {
-				const res = await fetch(buildApiUrl("/api/labs/basketball/pin-register"), {
+				const registerUrl = buildApiUrl("/api/labs/basketball/pin-register");
+				const res = await fetch(registerUrl, {
 					method: "POST",
-					credentials: "omit",
+					credentials: "include",
 					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify({ email, pin }),
 				});
@@ -161,7 +167,7 @@ const BasketballPinAuth = () => {
 				if (!res.ok) {
 					if (res.status === 404) {
 						throw new Error(
-							"Could not reach the Hoops API (404). If you opened a static build or installed the web app, set VITE_API_BASE_URL to your API server when you build, or set the hoops-api-base meta in index.html. The API must expose POST /api/labs/basketball/pin-register (run npm run server on port 4000).",
+							`Nothing answered at ${registerUrl} (404). Run npm run server in the project (port 4000). From another device use http://YOUR_COMPUTER_LAN_IP:4000 — set VITE_API_BASE_URL in client/.env to that URL and rebuild. If you use an installed PWA, uninstall it or clear site data after rebuilding so the old bundle is not cached.`,
 						);
 					}
 					const msg =

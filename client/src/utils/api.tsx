@@ -63,6 +63,11 @@ function adjustLocalhostApiBaseForDevice(fromEnv: string): string {
  * deploys, or `hoops-api-base` meta in index.html, or rely on same-host :4000 inference (HTTP only).
  */
 export const determineApiBaseUrl = () => {
+  // Same as Spark Workbench client: Vite dev always uses relative `/api/...` and vite.config proxy
+  // to Express (see APP_API_BASE_URL). Avoids pin-register 404 when absolute :4000 URLs bypass dev.
+  if (import.meta.env.DEV) {
+    return "";
+  }
   const fromEnv =
     normalizeApiBase(import.meta.env.VITE_API_BASE_URL) ||
     normalizeApiBase(import.meta.env.VITE_BASKETBALL_API_BASE_URL);
@@ -80,3 +85,38 @@ export const buildApiUrl = (path: string): string => {
   if (!base) return p;
   return `${base}${p}`;
 };
+
+/**
+ * Explains misconfiguration before register/coach calls (production / installed PWA / phone).
+ * In Vite dev, relative `/api` is proxied — no message.
+ */
+export function getHoopsApiBaseIssueMessage(): string | null {
+  if (import.meta.env.DEV) return null;
+  if (typeof window === "undefined") return null;
+  const base = determineApiBaseUrl();
+  const { protocol, hostname } = window.location;
+
+  if (protocol === "https:") {
+    if (!base) {
+      return "This install uses HTTPS but no API URL was baked in. Add VITE_API_BASE_URL=https://your-api.example.com to client/.env, run npm run build, then reinstall or hard-refresh the app (clear site data if needed).";
+    }
+    try {
+      const u = new URL(base);
+      if (u.hostname === "localhost" || u.hostname === "127.0.0.1") {
+        return "The API is set to localhost, which will not work from your phone or from this HTTPS page. Deploy the Express server (npm run server stack) and set VITE_API_BASE_URL to that server’s https:// URL, then rebuild the client.";
+      }
+      if (u.protocol !== "https:") {
+        return "This page is HTTPS but VITE_API_BASE_URL uses http://. Browsers block that. Serve the API over HTTPS or use an https:// API URL in client/.env and rebuild.";
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+
+  if (!base && protocol === "http:" && hostname !== "localhost" && hostname !== "127.0.0.1") {
+    return "Could not infer your API URL. Add VITE_API_BASE_URL=http://THIS_DEVICE_IP:4000 to client/.env (use your computer’s LAN IP), rebuild, and make sure npm run server is running (it listens on all interfaces by default).";
+  }
+
+  return null;
+}

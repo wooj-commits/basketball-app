@@ -1,0 +1,716 @@
+{
+  "source": "Basketball Coach Weekly",
+  "url": "https://www.basketballcoachweekly.net",
+  "description": "The world's leading website for youth and high school basketball coaches. Offers proven drills, coaching sessions, practice plans, plays, warm-ups, training tips and advice — drawing from grassroots youth coaching best practices and insights from the professional game.",
+  "last_crawled": "2026-03-28",
+  "audience": ["Youth coaches", "High school coaches", "College coaches", "Players seeking development"],
+  "sections": [
+    {
+      "id": "basketball_tactics",
+      "title": "Basketball Tactics",
+      "url": "https://www.basketballcoachweekly.net/basketball-tactics",
+      "description": "A comprehensive series of in-depth articles breaking down the most important offensive and defensive tactics teams at every level need to master — from foundational defensive systems to advanced offensive schemes.",
+      "topics": [
+        {
+          "id": "tactics_man_to_man_defense",
+          "title": "Man-to-Man Defense",
+          "url": "https://www.basketballcoachweekly.net/basketball-tactics/mastering-man-to-man-defense-in-basketball-strategy-tactics-and-drills",
+          "type": "defense",
+          "description": "One of the most fundamental and widely used defensive systems. Each player is responsible for guarding an opposing player, focusing on stopping individual actions while maintaining team unity. Relies on individual accountability, quick communication, and strong team coordination.",
+          "key_principles": [
+            "Each defender tracks their assigned player regardless of movement",
+            "Individual responsibility is the foundation of the system",
+            "Quick communication prevents defensive breakdowns",
+            "Requires strong footwork and ability to read the game in real time"
+          ],
+          "strategies_and_variations": [
+            {
+              "name": "Full-Court Man-to-Man",
+              "description": "Defenders apply man pressure from the opponent's baseline, preventing easy inbound passes and forcing hurried decisions"
+            },
+            {
+              "name": "Half-Court Man-to-Man",
+              "description": "Defenders pick up assignments at half-court, allowing organized defensive sets while conserving energy"
+            },
+            {
+              "name": "Help Defense Rotations",
+              "description": "Secondary defenders rotate to assist when a teammate is beaten off the dribble, protecting the basket"
+            },
+            {
+              "name": "Switching Man-to-Man",
+              "description": "Defenders exchange assignments on screens to prevent open looks; risk of mismatches must be managed"
+            }
+          ],
+          "coaching_cues": [
+            "Teach effective help-defense rotations",
+            "Develop closeouts, footwork, and communication via targeted drills",
+            "Coach defenders on how to handle screens — switch, fight through, or hedge"
+          ],
+          "key_drills": [
+            "1-on-1 Closeout Drill — closes out on pass-catching perimeter players",
+            "Defensive Slide Drill — develops lateral quickness and low stance",
+            "Help Defense Drill — teaches proper help positioning and energy required"
+          ],
+          "strengths": [
+            "Applies pressure across the entire court",
+            "Highly versatile — adjustable to any personnel matchup",
+            "Effective against elite individual scorers"
+          ],
+          "weaknesses": [
+            "Physically demanding — requires high conditioning",
+            "Susceptible to ball screens if switches are poorly executed",
+            "Breakdowns in one-on-one situations can cascade"
+          ]
+        },
+        {
+          "id": "tactics_zone_defense",
+          "title": "Zone Defense",
+          "url": "https://www.basketballcoachweekly.net/basketball-tactics/mastering-zone-defense-in-basketball-strategy-types-and-drills",
+          "type": "defense",
+          "description": "A powerful team tactic where each defender covers a specific court area rather than an individual player. Effective against superior talent by requiring teamwork to protect key scoring zones, forcing difficult shots or turnovers.",
+          "key_principles": [
+            "Protect the key/paint from penetration",
+            "Contest outside shots and force low-percentage looks",
+            "Communication and rotation are non-negotiable",
+            "Emphasize rebounding — zone coverage can leave players out of position"
+          ],
+          "types": [
+            {
+              "name": "2-3 Zone",
+              "description": "Two defenders on the perimeter, three across the paint. Clogs the lane and forces perimeter shooting. Most widely used zone at all levels.",
+              "best_against": "Teams that lack perimeter shooting and rely on inside scoring"
+            },
+            {
+              "name": "3-2 Zone",
+              "description": "Three defenders on the perimeter, two protecting the paint. Better at pressuring guards but more vulnerable on the baseline.",
+              "best_against": "Teams that primarily attack through high-post or wing entries"
+            },
+            {
+              "name": "1-3-1 Zone",
+              "description": "One defender at the top, three in the middle, one at the baseline. Designed to disrupt passing lanes, trap on the wings, and force turnovers.",
+              "best_against": "Teams that rely on perimeter ball movement and wing entry passes"
+            },
+            {
+              "name": "Box-and-One",
+              "description": "Hybrid defense — four defenders form a box around the key in zone, while one defender shadows the opponent's best scorer man-to-man.",
+              "best_against": "Teams with a single dominant scorer who drives the entire offense"
+            },
+            {
+              "name": "1-2-2 Zone",
+              "description": "One defender on top, two on the wings, two across the baseline. Creates a 'net' effect along the sideline and pressures ball handlers in tight spaces.",
+              "best_against": "Teams with weak ball handlers on the perimeter"
+            }
+          ],
+          "when_to_use": [
+            "To neutralize fast, one-on-one dominant players",
+            "When team lacks the athleticism for consistent man-to-man coverage",
+            "As a change-up to disrupt opponent's offensive rhythm",
+            "When practice time is limited — zones are simpler to install"
+          ],
+          "coaching_cues": [
+            "Move feet rather than reaching for the ball",
+            "Anticipate the next pass to stay ahead of the offense",
+            "Emphasize rebounding responsibilities in zone sets",
+            "Use voice — constant communication is essential for rotations"
+          ],
+          "key_drills": [
+            "2-3 Zone Rotation Drill — teaches quick rotations and passing lane coverage",
+            "Ball Movement Drill — offense moves the ball rapidly to stress zone gaps"
+          ]
+        },
+        {
+          "id": "tactics_press_defense",
+          "title": "Press Defense",
+          "url": "https://www.basketballcoachweekly.net/basketball-tactics/unlocking-the-power-of-press-defense-in-basketball-strategies-types-and-drills",
+          "type": "defense",
+          "description": "An aggressive, high-intensity tactic applying constant pressure on the ball handler immediately after the opposing team gains possession. Designed to force turnovers, disrupt offensive flow, and push tempo. Can be employed full-court, half-court, or in zone trap configurations.",
+          "key_principles": [
+            "Apply pressure from the moment of inbound — deny easy starts",
+            "Force turnovers before the offense can settle into rhythm",
+            "Trap in vulnerable court areas: sidelines, corners, backcourt",
+            "Proper rotations by non-trapping defenders are critical",
+            "High conditioning is required — pressing drains energy quickly"
+          ],
+          "types": [
+            {
+              "name": "Full-Court Man-to-Man Press",
+              "description": "Each defender matches up and applies pressure from baseline to baseline. Maximum pressure approach — ideal against weak ball handlers."
+            },
+            {
+              "name": "1-2-1-1 Diamond Press",
+              "description": "Zone press with a diamond-shaped alignment. Creates multiple trap zones across the full court and forces the ball into dangerous corners or sidelines."
+            },
+            {
+              "name": "2-2-1 Zone Press",
+              "description": "Two defenders at the front apply initial pressure, two more in the middle, one defender protects the basket. Commonly used to trap after made baskets."
+            },
+            {
+              "name": "1-2-2 Zone Press",
+              "description": "One defender pressures at the top, two cover wings, two protect the backcourt. Creates a 'net-like' defense that cuts off forward movement and traps sideline."
+            },
+            {
+              "name": "Run-and-Jump Press",
+              "description": "Man-to-man full-court press using unpredictability. When the dribbler commits to a direction, a second defender 'jumps' the ball handler, creating a surprise double-team."
+            }
+          ],
+          "when_to_use": [
+            "Against opponents with weak ball handlers",
+            "To speed up the tempo and force rushed shots or decisions",
+            "When trailing late in games and needing quick turnovers",
+            "To disrupt opponents who rely on structured half-court sets"
+          ],
+          "key_drills": [
+            "Full-Court Pressure Drill — simulates press intensity with live offense breaking it",
+            "Trap and Rotate Drill — teaches proper 2-man trap with 3-man rotation coverage"
+          ]
+        },
+        {
+          "id": "tactics_trap_defense",
+          "title": "Trap Defense",
+          "url": "https://www.basketballcoachweekly.net/basketball-tactics/utilizing-trap-defense-in-basketball-strategy-execution-and-drills",
+          "type": "defense",
+          "description": "A high-pressure tactic where two defenders simultaneously converge on the ball handler in specific court areas. Designed to force turnovers by cutting off all passing options. High-risk, high-reward — proper rotations and communication are essential.",
+          "key_principles": [
+            "Two defenders close simultaneously — no hesitation in the trap",
+            "Trap in areas that limit offensive options: corners, sidelines, backcourt",
+            "Non-trapping defenders rotate immediately to cover passing lanes",
+            "Communication is constant — call out switches, traps, and rotations",
+            "Anticipate and intercept the escape pass"
+          ],
+          "types": [
+            {
+              "name": "Half-Court Trap",
+              "description": "Traps are set as the offense crosses half-court, targeting ball handlers in the corners or on the wings where passing angles are limited."
+            },
+            {
+              "name": "Full-Court Trap",
+              "description": "Pressure begins from inbound. Highly effective at speeding up the game and forcing mistakes before the offense crosses half-court. Typically deployed after made baskets."
+            },
+            {
+              "name": "Corner Trap",
+              "description": "Traps ball handlers who move into corners — sideline and baseline act as additional barriers, severely limiting passing angles and often forcing out-of-bounds."
+            },
+            {
+              "name": "Zone Trap",
+              "description": "Hybrid of zone defense and trapping principles. Zone assignments set the baseline, but defenders break their zones to double-team the ball in specific trigger situations."
+            }
+          ],
+          "when_to_use": [
+            "Against ball handlers who struggle under pressure",
+            "To generate quick turnovers when trailing",
+            "As a surprise element to disrupt offensive rhythm",
+            "In corners or near sidelines where passing is most restricted"
+          ],
+          "key_drills": [
+            {
+              "name": "2-on-1 Trap Drill",
+              "description": "Two defenders trap a ball handler in a half-court set, cutting off all passing options while a third defender guards the outlet receiver."
+            },
+            {
+              "name": "Trap Drill — Forces Fast Decisions",
+              "description": "Ball handler dribbles into a 2-man trap, must read the lone defender's position and fire a quick pass to the open wing for a 2-on-1 fast break."
+            },
+            {
+              "name": "4v4 Trap Drill Creates Chaos",
+              "description": "4-on-4 from the center circle. Two closest defenders immediately trap on every pass. Other defenders become interceptors. If offense completes five passes without turnover, transitions to full-court 4-on-4 with mandatory trapping on all ball handlers."
+            }
+          ]
+        },
+        {
+          "id": "tactics_fast_break_offense",
+          "title": "Fast Break Offense",
+          "url": "https://www.basketballcoachweekly.net/basketball-tactics/executing-the-fast-break-offense-in-basketball-strategy-key-concepts-and-drills",
+          "type": "offense",
+          "description": "One of the most exciting and effective ways to score. Pushes the ball up the court quickly after a rebound, steal, or blocked shot — creating high-percentage scoring opportunities before the defense can organize. Exploits numerical advantages like 2-on-1 or 3-on-2 situations.",
+          "key_principles": [
+            "Initiate the break immediately off any defensive possession change",
+            "Spacing: wings fill the sidelines, trailer fills the middle",
+            "Decision-making — recognize numerical advantages and attack immediately",
+            "Quick, accurate passes over dribbling to advance the ball faster",
+            "If the advantage disappears, pull up and execute half-court offense"
+          ],
+          "phases": [
+            {
+              "phase": "Primary Break",
+              "description": "Immediate full-speed push after a steal or defensive rebound. Outlet pass triggers the break; wings sprint the sidelines, ball handler attacks the center lane."
+            },
+            {
+              "phase": "Secondary Break",
+              "description": "When the primary break doesn't produce an immediate shot, two players position along the strong-side lane line with a trailer cutting through for a score or kick-out."
+            },
+            {
+              "phase": "Early Set Actions",
+              "description": "If the defense recovers, seamlessly transition into a pre-set quick-hitter or early offense action rather than resetting to a formal half-court set."
+            }
+          ],
+          "when_to_use": [
+            "Immediately after defensive rebounds, steals, or blocked shots",
+            "Against teams that are slow in defensive transition",
+            "With athletic, fast-decision-making personnel",
+            "To push pace and force the opponent out of their preferred rhythm"
+          ],
+          "key_drills": [
+            "3-on-2 / 2-on-1 Transition Drill — runs from 3-on-2 to 2-on-1, pushing defenders to sprint, pick up the ball, and transition both ways",
+            "Full-Court Layup Passing Drill — teams complete the proper passes to score layups at both ends in stride, emphasizing timing and conditioning",
+            "Outlet Pass and Break Drill — focuses on quick, accurate outlet passes and wide lane-filling to initiate the break"
+          ]
+        },
+        {
+          "id": "tactics_motion_offense",
+          "title": "Motion Offense",
+          "url": "https://www.basketballcoachweekly.net/basketball-tactics/understanding-the-motion-offense-in-basketball-strategy-key-concepts-and-drills",
+          "type": "offense",
+          "description": "A fluid, dynamic offensive system relying on constant player movement, spacing, and teamwork rather than scripted set plays. Players make decisions based on defensive reactions — creating an unpredictable, read-and-react offense that is difficult to defend.",
+          "key_principles": [
+            "Continuous movement — standing still lets the defense recover",
+            "Players read and react to the defense, not a predetermined script",
+            "Spacing: players maintain proper distances to open driving lanes and passing options",
+            "Screens, cuts, and quick passes are the weapons — not isolation",
+            "Unselfish play: move to create for teammates, not just yourself"
+          ],
+          "common_actions": [
+            "V-cut — sharp change of direction to create separation from a defender",
+            "L-cut — lateral movement followed by a sharp cut to the basket",
+            "Backdoor cut — reversal toward the basket when overplayed",
+            "Ball screen / pick-and-roll — screener blocks the defender then rolls to the basket",
+            "Off-ball screen — frees a shooter or cutter away from the ball"
+          ],
+          "variations": [
+            {
+              "name": "5-Out Motion Offense",
+              "description": "All five players operate on the perimeter. Maximizes spacing and driving lanes. Best for teams with versatile players who can shoot, handle, and cut."
+            },
+            {
+              "name": "4-Out, 1-In Motion Offense",
+              "description": "Four perimeter players with one post anchor. Balances inside scoring with perimeter spacing and movement."
+            },
+            {
+              "name": "3-Out, 2-In Motion Offense",
+              "description": "Three perimeter players, two post players. Effective for teams with strong interior scorers. Post players set screens for perimeter players as well as scoring inside."
+            }
+          ],
+          "when_most_effective": [
+            "Against aggressive, overplaying defenses — backdoor cuts exploit over-commitment",
+            "When personnel are versatile but not dominant individually",
+            "Against zone defenses — motion principles stress coverage zones",
+            "When the opponent has scouted set plays — motion is less predictable"
+          ],
+          "key_drills": [
+            {
+              "name": "Cutting and Screening Drill",
+              "description": "Players practice V-cuts, L-cuts, and backdoor cuts without the ball, timing screens properly to create open shots or driving lanes."
+            },
+            {
+              "name": "3-on-3 Motion Drill",
+              "description": "Half-court drill practicing motion principles in a smaller space — moving without the ball, setting screens, and finding open teammates."
+            }
+          ]
+        },
+        {
+          "id": "tactics_screen_tactics",
+          "title": "Screen Tactics",
+          "url": "https://www.basketballcoachweekly.net/basketball-tactics/the-ultimate-guide-to-screens-in-basketball-ball-screens-high-screens-and-defensive-tactics",
+          "type": "offense",
+          "description": "Screens (picks) are fundamental team tactics where a player positions themselves to block a defender's path, freeing a teammate for a shot or pass. Mastering screens requires precision in timing, positioning, and communication. Forces defenses into quick decisions, creating mismatches or open shots.",
+          "key_principles": [
+            "The screener must be set and stationary before contact",
+            "Timing between screener and cutter is essential — read the defender",
+            "The screener's second action (roll, pop, flare) is as important as the screen itself",
+            "Communicate — screener should signal to the ball handler before setting"
+          ],
+          "types": [
+            {
+              "name": "Ball Screen (On-Ball Screen / Pick-and-Roll)",
+              "description": "Screener sets a block directly on the ball handler's defender. Ball handler uses the screen to attack the basket or pull up for a jump shot. Screener rolls to the basket or pops to the perimeter."
+            },
+            {
+              "name": "Off-Ball Screen",
+              "description": "Set away from the ball to free a shooter or cutter. Receiver uses the screen to get open for a catch-and-shoot or drive."
+            },
+            {
+              "name": "Back Screen",
+              "description": "Screener sets a screen behind a defender, freeing a cutter running toward the basket. Often used for lob plays."
+            },
+            {
+              "name": "Down Screen",
+              "description": "Screener moves from a high position toward the baseline, setting a screen for a player cutting up to the perimeter for a catch-and-shoot."
+            },
+            {
+              "name": "Double Screen",
+              "description": "Two players set consecutive or simultaneous screens for one player, making it extremely difficult for the defense to recover."
+            },
+            {
+              "name": "Flare Screen",
+              "description": "Screener sets a screen that sends the cutter toward the three-point line rather than the basket — designed for perimeter shooters."
+            }
+          ],
+          "defending_screens": [
+            {
+              "technique": "Fighting Through",
+              "description": "Defender follows their man around the screen by pushing through — best when the screener's man is a weak shooter."
+            },
+            {
+              "technique": "Switching",
+              "description": "Defenders exchange assignments on the screen — eliminates the screen but risks mismatches."
+            },
+            {
+              "technique": "Hedging",
+              "description": "Big man steps out aggressively on the ball handler to buy time for the primary defender to recover — common in NBA pick-and-roll defense."
+            },
+            {
+              "technique": "Going Under",
+              "description": "Defender ducks under the screen — only viable when the ball handler is a non-shooting threat."
+            }
+          ],
+          "key_drills": [
+            "Ball Screen 2-on-2 Drill — defender practices hedging, switching, or fighting through in a live setting",
+            "Screen and Cut Drill — off-ball screeners and cutters practice timing and separation from defenders"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coaching_tips_advice",
+      "title": "Coaching Tips & Advice",
+      "url": "https://www.basketballcoachweekly.net/basketball-coaching",
+      "description": "Practical coaching guidance covering philosophy, in-game strategy, practice planning, player motivation, and the evolving modern game. Draws from grassroots youth programs and professional-level insights.",
+      "subsections": [
+        {
+          "id": "coaching_philosophy",
+          "title": "Coaching Philosophy",
+          "url": "https://www.basketballcoachweekly.net/basketball-coaching/coaching-philosophy",
+          "description": "Foundational beliefs and principles that shape a coach's approach to the game and to their players.",
+          "key_principles": [
+            "Understand your players' lives outside basketball to motivate them effectively",
+            "Embrace adaptability — mix up philosophy and personnel when needed",
+            "Respond positively to adversity and model resilience for your team",
+            "Build a program culture, not just a game plan"
+          ],
+          "five_core_coaching_skills": [
+            {
+              "skill": "Communication",
+              "description": "Conveying expectations, feedback, and game plans clearly and constructively to players and staff"
+            },
+            {
+              "skill": "Organization",
+              "description": "Daily organization has improved significantly among top coaches — structure every minute of practice with purpose"
+            },
+            {
+              "skill": "Motivation",
+              "description": "Understand individual player triggers; what inspires one player may not work for another"
+            },
+            {
+              "skill": "Decision-Making",
+              "description": "In-game adjustments, lineup decisions, and timeout usage require preparation and clear thinking under pressure"
+            },
+            {
+              "skill": "Adaptability",
+              "description": "Apply the ability to adapt on and off the court — change philosophy, personnel, or approach when circumstances demand it"
+            }
+          ]
+        },
+        {
+          "id": "coaching_practice_planning",
+          "title": "Practice Planning",
+          "url": "https://www.basketballcoachweekly.net/basketball-coaching/practice-planning",
+          "description": "Strategies for building efficient, purposeful practices that develop players and prepare teams for competition.",
+          "key_principles": [
+            "Script the first plays of practice like scripting a game's opening possessions",
+            "One area of improvement coaches consistently make: daily organization",
+            "Balance competitive drills with fundamental repetitions",
+            "Host coaching clinics and inter-squad competitions to elevate practice intensity"
+          ],
+          "practice_structure_tips": [
+            "Open with dynamic warm-ups and ball-handling sequences",
+            "Progress from individual skill work to small-group situations (2v2, 3v3)",
+            "Build to team offense and defense",
+            "Close with competitive game-like scenarios or conditioning"
+          ]
+        },
+        {
+          "id": "coaching_in_game_strategy",
+          "title": "In-Game Strategy",
+          "url": "https://www.basketballcoachweekly.net/basketball-coaching/in-game-strategy",
+          "description": "Tactical decisions made during competition — adjustments, exploiting mismatches, clock management, and special situations.",
+          "key_principles": [
+            "Exploit your best player's instincts and athleticism in special situations",
+            "Draw double-teams in the post, then use off-the-ball weak-side screens for the star cutter",
+            "When trailing by 3 late — a quick 2-pointer gives a better chance than forcing a 3",
+            "Create mismatches in open space for struggling offensive players",
+            "Script your opening possessions to establish early rhythm and confidence"
+          ],
+          "late_game_principles": [
+            "Clock management: know when to foul vs. defend live",
+            "Protect the ball against press when leading — unforced turnovers are killers",
+            "Deploy combination defenses as surprise disruptions",
+            "Set up last-second plays in practice throughout the season, not just at the end"
+          ]
+        },
+        {
+          "id": "coaching_modern_trends",
+          "title": "Modern Game Trends",
+          "url": "https://www.basketballcoachweekly.net/basketball-coaching",
+          "description": "How the game has evolved at the professional and college levels — and how youth and high school coaches can adapt.",
+          "trends": [
+            {
+              "trend": "Three-Point Revolution",
+              "description": "3-pointers and layups now dominate offensive value. Teams space the floor looking for slashers or kick-outs to shooters beyond the arc. Houston and Cleveland led this evolution in the NBA."
+            },
+            {
+              "trend": "Mid-Range Renaissance",
+              "description": "While analytically undervalued, mid-range mastery remains a differentiator. Teams that develop both slashers and mid-range threats create a multi-dimensional attack defenses cannot simplify."
+            },
+            {
+              "trend": "Ball Screen Saturation",
+              "description": "Michigan-style offenses work just the right amount of ball screens to open the perimeter and set up inside chances — balance in screen usage is the modern standard."
+            },
+            {
+              "trend": "Spacing-First Offense",
+              "description": "4-out and 5-out offensive sets are now common at all levels. Long passes are necessary when the offense is spread wide — these must be crisp and sharp or result in turnovers."
+            },
+            {
+              "trend": "Defensive Closeout Rules",
+              "description": "Referees increasingly monitor how defenders close out — the new excessive contact rule focuses on impeding a ball handler's momentum, especially off screens."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basketball_plays_situations",
+      "title": "Plays & Situations",
+      "url": "https://www.basketballcoachweekly.net/basketball-plays",
+      "description": "A library of drawn-up plays and set pieces covering offensive sets, out-of-bounds situations, late-game scenarios, and special plays — sourced from college and professional games.",
+      "play_categories": [
+        {
+          "id": "plays_half_court_sets",
+          "title": "Half-Court Offensive Sets",
+          "description": "Structured plays designed to create high-percentage shots within a half-court setting. Frequently incorporate screening actions, ball reversals, and drive-and-kick opportunities.",
+          "example_plays": [
+            {
+              "name": "Ball Screen and Drive",
+              "url": "https://www.basketballcoachweekly.net/basketball-plays/ball-screen-and-drive-basketball-play",
+              "description": "A handoff at the top with a ball screener coming high leads to a pick-and-roll opportunity as shooters relocate to perimeter spots."
+            },
+            {
+              "name": "Post Roll Bounce (Villanova)",
+              "url": "https://www.basketballcoachweekly.net/basketball-plays/post-roll-bounce",
+              "description": "Begins in a 4-out set. A low screen moves a wing through the lane to the opposite side. If the post entry is denied, the ball reverses to the top, the post player steps away and then curls hard into the lane to gain position. Based on a Jay Wright Villanova set run in overtime vs. Butler."
+            },
+            {
+              "name": "Pick-and-Roll After Ball Reversal",
+              "description": "Pulls the big defender away from the hoop, then uses pick-and-roll action after ball reversal to exploit the resulting mismatch."
+            },
+            {
+              "name": "4-Across Set",
+              "description": "Places bigger posts on the ball-side of a 4-across alignment to screen for two shooters, creating an open jumper after defensive over-commitment to the post."
+            },
+            {
+              "name": "Horns Set",
+              "description": "Works incredibly well with multiple outside shooters and players capable of penetrating the lane. Two high posts at the elbows create a variety of pick-and-roll, pick-and-pop, or drive-and-kick options."
+            }
+          ]
+        },
+        {
+          "id": "plays_inbound_plays",
+          "title": "Out-of-Bounds (Inbound) Plays",
+          "description": "Designed sets for both baseline and sideline inbound situations, including last-second plays.",
+          "example_plays": [
+            {
+              "name": "Underneath Inbound Stack",
+              "url": "https://www.basketballcoachweekly.net/basketball-plays/underneath-inbound-stack",
+              "description": "Stack formation on the baseline creates multiple cutting options — screeners free shooters going to specific spots while maintaining an inside lob threat."
+            },
+            {
+              "name": "0.3 Seconds Sideline Play",
+              "description": "There isn't much you can do from a sideline out-of-bounds with 0.3 seconds remaining — creates action going toward the hoop with a lob option."
+            },
+            {
+              "name": "Flood Baseline / Seal Play",
+              "description": "Flood one side of the floor, then seal the opposite side to set up a dribble drive for an attacking layup or a kick-out pass for a three-pointer."
+            },
+            {
+              "name": "94-Foot Lob Play",
+              "description": "Full-court inbound in 1 second or less — designed to create action going toward the hoop with a lob pass for a catch-and-finish attempt."
+            }
+          ]
+        },
+        {
+          "id": "plays_last_shot",
+          "title": "Last Shot & End-of-Game Plays",
+          "description": "Plays specifically designed for end-of-game scenarios — protecting a lead, tying the game, or winning with the last possession.",
+          "key_principles": [
+            "When trailing by 3 late — prioritize a quick 2 to tie rather than forcing a contested 3",
+            "Run your point guard off a pair of screens so it appears that player is the shooter, then hit the extra pass as the real shooter elevates",
+            "Use your best player as a decoy — shift the defense, then free the actual scorer",
+            "The player who secures the initial pass hands off, dives low, comes off screens, and emerges for the game-winning attempt"
+          ]
+        },
+        {
+          "id": "plays_secondary_break",
+          "title": "Secondary Break Sets",
+          "description": "Structured actions run after the primary fast break doesn't produce an immediate shot — designed to capitalize on still-recovering defenders.",
+          "example_plays": [
+            {
+              "name": "Strong-Side Lane Line Secondary Break",
+              "description": "Two players position along the strong-side lane line, with a trailer cutting through the lane for a score or kick-out to an open three."
+            },
+            {
+              "name": "Backdoor Lob from Secondary Break",
+              "description": "The initial ball handler on the right wing ends up on the opposite side, then positions perfectly for a backdoor lob as the defense scrambles to cover the primary action."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drills_and_skills",
+      "title": "Drills & Skills",
+      "url": "https://www.basketballcoachweekly.net/basketball-drills-skills",
+      "description": "A comprehensive library of proven drills for offense, defense, individual skill development, and team concepts — with clear instructions, diagrams, and coaching tips.",
+      "categories": [
+        {
+          "id": "drills_offense",
+          "title": "Offense Drills",
+          "url": "https://www.basketballcoachweekly.net/basketball-drills-skills/offense",
+          "description": "Drills targeting shooting, ball movement, pick-and-roll execution, transition offense, and motion principles.",
+          "example_drills": [
+            {
+              "name": "Partner Passing / Shooting Drill",
+              "description": "Encourages shooters to hustle after their own shots as the partner sprints to a perimeter spot. Develops conditioning alongside shooting mechanics."
+            },
+            {
+              "name": "4-Quadrant Shooting Drill",
+              "description": "Divide the court into four quadrants. Player must make 10 shots from each area with a partner rebounding and passing. Covers all scoring zones systematically."
+            },
+            {
+              "name": "Long Pass and Break Drill",
+              "description": "Long passes are required when the offense is spread wide — ensures passes are crisp and sharp, eliminating turnovers from stretched offensive sets."
+            },
+            {
+              "name": "Baseball Shooting Drill",
+              "description": "Incorporates a 9-inning concept, rewarding consistency and ramping up competitiveness. Players must hit a set number of shots per 'inning' before moving on."
+            },
+            {
+              "name": "Continuous Motion Closeout Drill",
+              "description": "Main motion creates closeout situations, driving lanes, and open shooting opportunities for guards — combines defensive recovery skills with offensive reads."
+            },
+            {
+              "name": "Pick-and-Roll Mismatch Drive",
+              "description": "Pulls the big defender away from the hoop and exploits the resulting mismatch with pick-and-roll action after ball reversal."
+            }
+          ]
+        },
+        {
+          "id": "drills_defense",
+          "title": "Defense Drills",
+          "url": "https://www.basketballcoachweekly.net/basketball-drills-skills/defense",
+          "description": "Drills building closeout technique, help defense, trapping, transition defense, and communication.",
+          "example_drills": [
+            {
+              "name": "1-on-1 Closeout Drill",
+              "description": "Building great defenders starts with properly closing out against pass-catching perimeter players. Focuses on controlled closeout approach, contest, and recovery."
+            },
+            {
+              "name": "7-on-5 Overload Drill",
+              "description": "Stacks odds against the defense — 7 offensive players vs. 5 defenders. Forces defenders to make quick help rotations and communicate under pressure."
+            },
+            {
+              "name": "Ball Screen Blitz Drill",
+              "description": "Perfect for teams committed to trapping in full- or half-court — blitzing the ball screen means running a hard double at the ball handler on every screen."
+            },
+            {
+              "name": "Closeout and Live 1-on-1 Drill",
+              "description": "Defenders practice closing out, cutting down passing angles, staying low, and stopping dribble penetration during the early stages."
+            },
+            {
+              "name": "Cut Throat Drill",
+              "description": "Defense is the goal but communication is the major focus — when it's time to rotate, players must hustle and call out assignments."
+            },
+            {
+              "name": "Help Defense Drill",
+              "description": "Help defense is the cornerstone of all great defensive teams — teaches proper help positioning and the energy required to play defense at a high level."
+            },
+            {
+              "name": "Taking the Charge Drill",
+              "description": "Taking an offensive foul typically shifts momentum. Defenders rally around the knocked-down player — instills toughness and mental defensive habits."
+            },
+            {
+              "name": "Trap Drill — Forces Fast Decisions",
+              "description": "Ball handler dribbles into a 2-man trap, must read the lone defender's position and fire a quick pass to the open wing, converting into a 2-on-1 fast break."
+            },
+            {
+              "name": "4v4 Trap Drill Creates Chaos",
+              "description": "4-on-4 from the center circle. Defenders trap on every pass; offense looks to complete five passes without a turnover. Transitions into full-court 4-on-4 with mandatory trapping — both sides trap all ball handlers at all times."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tactical_glossary": {
+    "offense": {
+      "fast_break": "Pushing the ball up the court immediately after gaining possession to score before the defense sets up",
+      "motion_offense": "A read-and-react offensive system based on player movement, spacing, and cutting rather than scripted plays",
+      "horns_set": "Two high-post players at the elbows used as ball screen initiators or pop shooters — versatile half-court set",
+      "pick_and_roll": "Ball screen where the screener rolls toward the basket after setting the screen",
+      "pick_and_pop": "Ball screen where the screener relocates to an open perimeter spot for a catch-and-shoot",
+      "backdoor_cut": "Cutter reverses hard toward the basket when a defender over-commits to denying the pass",
+      "ball_reversal": "Passing the ball from one side of the court to the other to shift the defense",
+      "4_out_1_in": "Offensive formation with four perimeter players and one post — maximizes floor spacing",
+      "5_out": "All five players on the perimeter — maximum spacing for driving lanes and kick-outs",
+      "secondary_break": "Quick-hitting offense run before the defense fully sets up, after the primary fast break is unavailable",
+      "dribble_drive": "Attacking the basket off the dribble to finish or create kick-out passing opportunities"
+    },
+    "defense": {
+      "man_to_man": "Each defender is assigned a specific opponent to guard throughout the play or possession",
+      "zone_defense": "Defenders guard court areas rather than individual players",
+      "press_defense": "Applying pressure on the ball immediately after the opponent gains possession — full- or half-court",
+      "trap_defense": "Two defenders simultaneously converging on the ball handler to eliminate passing options",
+      "run_and_jump_press": "Man-to-man full-court press using surprise double-teams when the dribbler commits to a direction",
+      "help_defense": "Secondary defenders rotating to assist a beaten teammate",
+      "closeout": "A defender rapidly closing distance on an open shooter while staying under control",
+      "hedge": "Big man steps out aggressively on the ball handler on a pick-and-roll to buy time for the primary defender",
+      "blitz": "Hard double-team at the ball screen — both the on-ball defender and the big attack the ball handler",
+      "box_and_one": "Four defenders in a zone box while one defender shadows the opponent's star scorer man-to-man",
+      "excessive_contact": "New rule from the college game penalizing defenders who impede a ball handler's momentum — key awareness for modern closeout technique"
+    },
+    "general": {
+      "spacing": "Optimal player distribution to maximize passing and driving lanes",
+      "mismatch": "A favorable situation where a player is matched against a physically or skill-disadvantaged defender",
+      "ball_screen": "A screen set directly on the defender of the ball handler",
+      "down_screen": "A screener moving from a high position toward the baseline to free a cutter coming up to the perimeter",
+      "back_screen": "A screen set behind a defender to free a cutter running toward the basket, often for a lob",
+      "flare_screen": "A screen sending the cutter toward the three-point line rather than the basket",
+      "double_screen": "Two players setting consecutive or simultaneous screens for one player",
+      "transition": "The phase of moving from offense to defense or defense to offense following a change of possession",
+      "outlet_pass": "The first pass after a defensive rebound, initiating the fast break",
+      "kick_out_pass": "A pass from a driver attacking the basket to an open perimeter shooter",
+      "scripting": "Pre-planning opening possessions or plays in advance — borrowed from football coaching methodology"
+    }
+  },
+  "metadata": {
+    "total_sections": 4,
+    "total_topics": 18,
+    "coverage": [
+      "Basketball Tactics: 7 deep-dive tactic guides (offense + defense)",
+      "Coaching Tips & Advice: 4 subsections (philosophy, practice, in-game, modern trends)",
+      "Plays & Situations: 4 play categories with named examples",
+      "Drills & Skills: 2 drill libraries (offense + defense) with 17 named drills"
+    ],
+    "distinguishing_features": [
+      "Youth and high school coaching focus — all strategies are grassroots-applicable",
+      "Weekly updates with new drills and plays from college and professional games",
+      "Practical drill instructions with diagrams and coaching cues",
+      "Modern game trend analysis — three-point evolution, spacing, new rules",
+      "Play examples drawn directly from named college and NBA programs (Villanova, Michigan, Houston Rockets)"
+    ],
+    "suitable_for": [
+      "Youth league coaches",
+      "High school varsity and JV coaches",
+      "College assistant coaches seeking drills and ideas",
+      "Players seeking tactical understanding",
+      "Coaching clinic presenters"
+    ]
+  }
+}

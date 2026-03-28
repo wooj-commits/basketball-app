@@ -9,22 +9,32 @@ const MAX_MESSAGE_CHARS = 24_000;
 const REQUEST_TIMEOUT_MS = 90_000;
 
 const HOOPTACTICS_STRATEGIES_PATH = path.join(__dirname, "..", "data", "hooptactics_basketball_strategies.json");
+const BASKETBALL_COACH_WEEKLY_STRATEGIES_PATH = path.join(
+	__dirname,
+	"..",
+	"data",
+	"basketball_coach_weekly_strategies.json"
+);
 
 /** Minified JSON string for the model; empty if file missing or invalid. */
-const loadHooptacticsStrategiesReference = () => {
+const loadJsonStrategyReference = (filePath, logLabel) => {
 	try {
-		const raw = fs.readFileSync(HOOPTACTICS_STRATEGIES_PATH, "utf8");
+		const raw = fs.readFileSync(filePath, "utf8");
 		const compact = JSON.stringify(JSON.parse(raw));
 		return compact.length > MAX_STRATEGY_REFERENCE_CHARS
 			? compact.slice(0, MAX_STRATEGY_REFERENCE_CHARS)
 			: compact;
 	} catch (e) {
-		console.warn("[basketballLabs] Hooptactics strategies JSON unavailable:", e?.message || e);
+		console.warn(`[basketballLabs] ${logLabel} strategies JSON unavailable:`, e?.message || e);
 		return "";
 	}
 };
 
-const hooptacticsStrategiesReference = loadHooptacticsStrategiesReference();
+const hooptacticsStrategiesReference = loadJsonStrategyReference(HOOPTACTICS_STRATEGIES_PATH, "Hooptactics");
+const basketballCoachWeeklyStrategiesReference = loadJsonStrategyReference(
+	BASKETBALL_COACH_WEEKLY_STRATEGIES_PATH,
+	"Basketball Coach Weekly"
+);
 
 /** Rolling-window limit per IP (route is unauthenticated for mobile WebKit compatibility). */
 const BASKETBALL_CHAT_RATE_WINDOW_MS = 60 * 60 * 1000;
@@ -227,6 +237,16 @@ const basketballOpenRouterChat = async (req, res) => {
 				"Use it to suggest concrete ways to improve skills, habits, and basketball IQ (offense, defense, practice, game prep). Tie advice to the user's stats or question when possible.",
 				"Paraphrase in your own words; when a recommendation maps clearly to a specific topic title or glossary term, you may name it briefly. Credit HoopTactics as the index source when appropriate.",
 				hooptacticsStrategiesReference,
+			].join("\n\n")
+		);
+	}
+	if (basketballCoachWeeklyStrategiesReference) {
+		systemParts.push(
+			[
+				"Additional reference knowledge base (JSON): structured index from Basketball Coach Weekly (basketballcoachweekly.net) — basketball tactics (offense/defense), coaching tips and advice, plays and situations, drills and skills, plus tactical_glossary and metadata.",
+				"Use it together with HoopTactics and the user's log: drills, practice structure, press/zone/man concepts, plays, and youth or high-school–oriented coaching cues when relevant.",
+				"Paraphrase in your own words; when a recommendation maps clearly to a topic or drill name from this index, you may name it briefly. Credit Basketball Coach Weekly when appropriate.",
+				basketballCoachWeeklyStrategiesReference,
 			].join("\n\n")
 		);
 	}

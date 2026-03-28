@@ -1,0 +1,326 @@
+/* Basketball Labs (Hoops-style): tab / section transitions — see https://hoopsai-r9jhvcgb.manus.space/ */
+@keyframes hoops-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decelerate into place — most movement early, long gentle ease-out at the end */
+.hoops-tab-panel {
+  animation: hoops-tab-enter 0.58s cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hoops-tab-panel {
+    animation: none;
+  }
+
+  .hoops-pin-auth-tab-slider {
+    transition: none !important;
+  }
+}
+
+/* Game history: row exit when removing (opacity + collapse; JS clears after ~420ms) */
+.hoops-game-row {
+  overflow: hidden;
+  transition:
+    opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+    margin-block 0.38s ease,
+    padding 0.38s ease,
+    border-width 0.38s ease,
+    transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 280px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hoops-game-row.hoops-game-row--exit {
+  opacity: 0;
+  max-height: 0;
+  margin-block: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hoops-game-row {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Basketball Labs: native date control (picker hidden in pill chrome — use left icon + showPicker) */
+.hoops-date-input {
+  color-scheme: dark;
+}
+
+.hoops-field-chrome .hoops-date-input::-webkit-calendar-picker-indicator {
+  appearance: none;
+  -webkit-appearance: none;
+  opacity: 0;
+  display: none;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* Basketball Labs — edit game modal: same dark shell as new-game flow (not default Bootstrap grey) */
+.hoops-edit-game-modal.modal-dialog {
+  max-width: min(440px, calc(100% - 1.5rem));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hoops-edit-game-modal .modal-content {
+  background: #0a0a0b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+}
+
+.hoops-edit-game-modal .modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1rem 1.1rem 0.85rem;
+}
+
+.hoops-edit-game-modal .modal-body {
+  padding: 1rem 1.1rem 1.25rem;
+}
+
+.hoops-edit-game-modal .modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 1.1rem 1.1rem;
+  margin-top: 0;
+}
+
+/* Basketball Labs: pill field — label | divider | transparent input */
+.hoops-field-chrome {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 999px;
+  background: rgba(44, 44, 48, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.hoops-field-chrome--modal {
+  background: rgba(30, 34, 44, 0.98);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.hoops-field-chrome--multiline {
+  align-items: stretch;
+  border-radius: 20px;
+  min-height: 5.5rem;
+}
+
+.hoops-field-chrome-label {
+  flex: 0 0 60px;
+  width: 60px;
+  min-width: 60px;
+  max-width: 60px;
+  margin: 0;
+  padding: 0 4px;
+  box-sizing: border-box;
+  color: #94a3b8;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Same 60px column; tighter type for long “PLAYED WITH” */
+.hoops-field-chrome-label--wide {
+  flex: 0 0 60px;
+  width: 60px;
+  min-width: 60px;
+  max-width: 60px;
+  font-size: 0.52rem;
+  letter-spacing: 0.04em;
+  padding-left: 4px;
+  padding-right: 4px;
+  text-align: center;
+}
+
+.hoops-field-chrome-label--icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  padding-right: 4px;
+  text-transform: none;
+  letter-spacing: normal;
+  overflow: visible;
+}
+
+.hoops-field-chrome--multiline .hoops-field-chrome-label {
+  padding-top: 0.85rem;
+  align-self: flex-start;
+}
+
+.hoops-field-chrome-divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 0.42rem 0;
+  min-height: 1.4rem;
+  background: rgba(248, 250, 252, 0.14);
+  flex-shrink: 0;
+}
+
+.hoops-field-chrome--multiline .hoops-field-chrome-divider {
+  margin: 0.65rem 0;
+  min-height: 2.5rem;
+}
+
+.hoops-field-chrome-input.form-control {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #f8fafc;
+  border-radius: 0;
+  padding: 0.55rem 0.95rem 0.55rem 0.5rem;
+}
+
+.hoops-field-chrome-input.form-control:focus {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #ffffff;
+  outline: none;
+}
+
+.hoops-field-chrome--stat .hoops-field-chrome-input.form-control {
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.hoops-field-chrome-textarea.form-control {
+  min-height: 4.75rem;
+  resize: vertical;
+  padding-top: 0.7rem !important;
+  padding-bottom: 0.7rem !important;
+  align-self: stretch;
+}
+
+/* AI coach tab — readable placeholder on dark field */
+.hoops-coach-chat-input.form-control::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+.hoops-field-chrome-slot {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem 0.2rem 0.15rem;
+}
+
+/* Basketball Labs — new game primary submit (dark pill + subtle border, ref. “Next Quarter”) */
+.hoops-save-season-btn:not(:disabled):hover {
+  background-color: #353538 !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+
+.hoops-save-season-btn:not(:disabled):active {
+  background-color: #2a2a2c !important;
+}
+
+.hoops-save-season-btn:disabled {
+  opacity: 0.5;
+}
+
+.hoops-save-season-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 2px;
+}
+
+.hoops-teammate-slot.hoops-field-chrome-slot {
+  flex: 1 1 auto;
+  min-width: 0;
+  /* Extra inset so + / − sit off the pill edge (base slot is 0.65rem right). */
+  padding-right: 0.85rem;
+  gap: 0.15rem;
+}
+
+.hoops-teammate-slot .hoops-field-chrome-input.form-control {
+  padding-right: 0.35rem;
+}
+
+.hoops-teammate-row-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.hoops-teammate-row-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.hoops-teammate-row-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hoops-teammate-row-btn:active {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.hoops-teammate-row-btn--modal {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hoops-teammate-row-btn--modal:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hoops-teammate-row-btn--modal:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Stat numbers: no spinner arrows — type and keyboard only */
+.hoops-field-chrome input[type="number"].hoops-field-chrome-input--no-spinner::-webkit-inner-spin-button,
+.hoops-field-chrome input[type="number"].hoops-field-chrome-input--no-spinner::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.hoops-field-chrome input[type="number"].hoops-field-chrome-input--no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

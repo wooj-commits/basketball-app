@@ -1,0 +1,40 @@
+// Labs export — Basketball App (basketball)
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
+const { basketballOpenRouterChat } = require("./controllers/basketballLabsController");
+
+const PORT = Number(process.env.PORT) || 4000;
+const PROJECT = {
+  "name": "Basketball App",
+  "slug": "basketball-app",
+  "status": "active",
+  "createdAt": "2026-03-27T07:43:17.765382+00:00",
+  "workbenchProjectId": "9ea864e6-4261-42c5-a561-892c0fb85d6f"
+};
+
+const app = express();
+app.use(cors({ origin: true }));
+app.use(express.json());
+
+app.get("/api/health", (_req, res) => {
+	res.json({ ok: true, service: "basketball-app-server" });
+});
+
+app.get("/api/project", (_req, res) => {
+	res.json({
+		name: PROJECT.name,
+		slug: PROJECT.slug,
+		status: PROJECT.status,
+		createdAt: PROJECT.createdAt,
+		workbenchProjectId: PROJECT.workbenchProjectId,
+	});
+});
+
+app.post("/api/labs/basketball/openrouter/chat", basketballOpenRouterChat);
+
+app.use((_req, res) => res.status(404).json({ error: "Not found" }));
+
+app.listen(PORT, () => {
+	console.log(`[basketball-app-server] http://localhost:${PORT}`);
+});

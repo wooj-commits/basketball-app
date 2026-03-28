@@ -1,0 +1,559 @@
+{
+  "source": "HoopTactics Basketball Resource",
+  "url": "https://hooptactics.net",
+  "description": "The world's most in-depth look into proven basketball strategies — comprehensive offensive, defensive, coaching, and player development tactics.",
+  "last_crawled": "2026-03-27",
+  "sections": [
+    {
+      "id": "basketball_basics",
+      "title": "Basketball Basics",
+      "url": "https://hooptactics.net/premium/basketballbasics/bbmainmenunet.php",
+      "description": "An introductory overview covering the fundamentals of basketball — from court markings to rule history. Useful for experts and amateurs alike.",
+      "topics": [
+        {
+          "id": "basics_game_ball_hoop",
+          "title": "The Game, The Ball & The Hoop",
+          "url": "https://hooptactics.net/premium/basketballbasics/bb1gameballhoop.php",
+          "description": "Basketball was born in December 1891. Dr. Naismith's 'Peach Basket' game developed into the world's greatest indoor sport. Explores what the game, the ball, and the hoop are really about."
+        },
+        {
+          "id": "basics_court_lines",
+          "title": "Court Lines, Markings & Areas",
+          "url": "https://hooptactics.net/premium/basketballbasics/bb2courtlinesmarkings.php",
+          "description": "Covers standard basketball terminology, court lines, markings, and areas. Compares court sizes and markings across different levels of play to eliminate confusion."
+        },
+        {
+          "id": "basics_play_diagrams",
+          "title": "Interpreting Play Diagrams",
+          "url": "https://hooptactics.net/premium/basketballbasics/bb3playdiagrams.php",
+          "description": "Basketball play diagrams are the universal language of coaches worldwide. Uses basic symbols and color coding to make even complex play actions understandable."
+        },
+        {
+          "id": "basics_player_positions",
+          "title": "Player Positions & Roles",
+          "url": "https://hooptactics.net/premium/basketballbasics/bb4playerpositionsroles.php",
+          "description": "Modern basketball fields five players: two guards, two forwards, and a post/center. Each position carries specific responsibilities and skill requirements.",
+          "positions": [
+            { "name": "Point Guard", "role": "Ball handler and floor general; orchestrates offense" },
+            { "name": "Shooting Guard", "role": "Perimeter scorer; off-ball movement and shooting" },
+            { "name": "Small Forward", "role": "Versatile two-way player; drives and mid-range scoring" },
+            { "name": "Power Forward", "role": "Interior presence; rebounding and mid-post play" },
+            { "name": "Center", "role": "Post anchor; rim protection, rebounding, and finishing" }
+          ]
+        },
+        {
+          "id": "basics_types_of_offense",
+          "title": "Types of Offenses",
+          "url": "https://hooptactics.net/premium/basketballbasics/bb5offenses.php",
+          "description": "Various offenses use teamwork to free up players for good shots against multiple defensive schemes. Covers 12 basic offensive alignments and 20 key offensive considerations."
+        },
+        {
+          "id": "basics_types_of_defense",
+          "title": "Types of Defenses",
+          "url": "https://hooptactics.net/premium/basketballbasics/bb6defenses.php",
+          "description": "Points prevented are as important as points scored. Covers person-to-person defenses (straight, switching, sagging), zone defenses, and combination defenses."
+        },
+        {
+          "id": "basics_rule_knowledge",
+          "title": "Rule Knowledge — Fouls & Violations",
+          "url": "https://hooptactics.net/premium/basketballbasics/bb9ruleknowledge.php",
+          "description": "Fouling is critical to game outcomes especially in playoffs. Covers types of fouls, penalties, free throw situations, and violations — and how intelligent teams use rules to their advantage."
+        },
+        {
+          "id": "basics_original_rules",
+          "title": "Original Basketball Rules",
+          "url": "https://hooptactics.net/premium/basketballbasics/bb7originalrules.php",
+          "description": "Dr. Naismith's original 13 rules have expanded to over 100 today. The spirit and principles of those original rules remain in effect. Tracks major rule changes over the years."
+        },
+        {
+          "id": "basics_evolution",
+          "title": "Evolution of the Game",
+          "url": "https://hooptactics.net/premium/basketballbasics/bb8rulesevolution.php",
+          "description": "Major rule changes addressed player count, court boundaries, dribbling, and the elimination of center jumps after made baskets. Standardization emerged in the 1930s."
+        },
+        {
+          "id": "basics_statistics_analytics",
+          "title": "Basketball Statistics & Analytics",
+          "url": "https://hooptactics.net/premium/basketballbasics/bb10statisticsanalytics.php",
+          "description": "Computers have transformed statistical tracking from a luxury to a standard coaching tool. The final score is paramount, but how it was achieved informs future play."
+        }
+      ]
+    },
+    {
+      "id": "coaching_strategies",
+      "title": "Coaching Techniques & Strategies",
+      "url": "https://hooptactics.net/premium/coach/indexcoach.php",
+      "description": "Comprehensive coaching strategies intended to increase coaching knowledge and inspire better analysis, refinement, and teaching of skills across the season.",
+      "topics": [
+        {
+          "id": "coach_prerequisites",
+          "title": "Coaching Prerequisites",
+          "url": "https://hooptactics.net/premium/coach/indexprereq.php",
+          "description": "Coaching is about the players, not the coach. Covers the responsibilities, liabilities, and ethical dimensions of coaching before stepping onto the court.",
+          "key_principles": [
+            "Coaching carries awesome power and responsibility",
+            "Understand legal and ethical ramifications before you coach",
+            "Put players' development ahead of personal accolades"
+          ]
+        },
+        {
+          "id": "coach_art_of_teaching",
+          "title": "Art of Teaching Basketball",
+          "url": "https://hooptactics.net/premium/coach/indexteach.php",
+          "description": "Player performance is directly tied to the coach's ability to teach. Coaches must master the laws of learning and teaching methods — and bring genuine enthusiasm to impart energy to their team.",
+          "key_principles": [
+            "Understand laws of learning and teaching",
+            "Possess knowledge of the game and how to teach it",
+            "Bring enthusiasm and enjoyment to coaching"
+          ]
+        },
+        {
+          "id": "coach_practice_guidelines",
+          "title": "Practice Guidelines",
+          "url": "https://hooptactics.net/premium/coach/indexpractice.php",
+          "description": "Most programs have limited practice time. Coaches must plan carefully. Advance planning assures well-organized, efficient practice and maximizes what can be accomplished.",
+          "key_principles": [
+            "Plan practices in advance",
+            "Organize time wisely given limited hours",
+            "Ensure practices are efficient and purposeful"
+          ]
+        },
+        {
+          "id": "coach_game_preparation",
+          "title": "Game Preparation",
+          "url": "https://hooptactics.net/premium/coach/indexgameprep.php",
+          "description": "Prepare to win. Do your coaching before the game, not during it. Practices must prepare players physically, technically, and mentally. Great teams are built by the hardest-working players.",
+          "key_principles": [
+            "Prepare team physically, technically, and mentally",
+            "Emphasize execution and consistent effort",
+            "Great teams: best players are the hardest workers"
+          ]
+        },
+        {
+          "id": "coach_game_time_decisions",
+          "title": "Game Time Decisions",
+          "url": "https://hooptactics.net/premium/coach/indexgameplan.php",
+          "description": "It's not what coaches know — it's what players know that counts. Each player must be confident against any offense or defense the opponent uses. Never ask players to execute what wasn't covered in practice.",
+          "key_principles": [
+            "Don't expect execution of uncovered concepts",
+            "Players must be prepared and confident",
+            "Do your homework — scout the opponent thoroughly"
+          ]
+        },
+        {
+          "id": "coach_winning_close_games",
+          "title": "Winning Close Games",
+          "url": "https://hooptactics.net/premium/coach/indexwinning.php",
+          "description": "Winning big games and championships is not chance — it is thorough preparation. End-of-game situations and clock management become paramount late in the season.",
+          "key_principles": [
+            "Prepare for every end-of-game scenario",
+            "Master clock management techniques",
+            "Practice late-game and playoff situations specifically"
+          ]
+        },
+        {
+          "id": "coach_post_game_analysis",
+          "title": "Post Game Analysis",
+          "url": "https://hooptactics.net/premium/coach/indexpostgame.php",
+          "description": "Successful coaches learn more from a game than their opponents do. Evaluate team and individual player performance after every game. How a score is achieved is vital for future preparation.",
+          "key_principles": [
+            "Put in time post-game to evaluate performance",
+            "Analyze both wins and losses",
+            "Use data to inform future game preparation"
+          ]
+        },
+        {
+          "id": "coach_post_season_review",
+          "title": "Post Season Review",
+          "url": "https://hooptactics.net/premium/coach/indexseasonreview.php",
+          "description": "Review, analyze, and evaluate the past season while it is still fresh. Total program reviews are essential for setting goals and laying the foundation for next season.",
+          "key_principles": [
+            "Rest and recharge before reviewing",
+            "Analyze entire program holistically",
+            "Set concrete goals for the coming season"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offensive_strategies",
+      "title": "Offensive Techniques & Strategies",
+      "url": "https://hooptactics.net/premium/offense/indexoffense.php",
+      "description": "Comprehensive offensive strategies covering defensive reads, counter adjustments, automatic options against over-plays, ball reversals, continuities, and variations — for all levels from NBA to youth.",
+      "topics": [
+        {
+          "id": "offense_early",
+          "title": "Early Offense (Offensive Transition)",
+          "url": "https://hooptactics.net/premium/offense/indexoffearly.php",
+          "description": "The primary purpose of early offense is to advance the ball before the defense organizes into a disruptive force. Creates quick jump shots, penetration lay-ups, kick-out passes, and severe mismatches.",
+          "key_principles": [
+            "Advance ball quickly into the front court",
+            "Attack before the defense sets up",
+            "Create mismatches via fast advancement",
+            "Generate quick medium jump shots or penetration lay-ups"
+          ],
+          "phases": ["Primary Break", "Secondary Break", "Early Set Actions"]
+        },
+        {
+          "id": "offense_set",
+          "title": "Set Offenses",
+          "url": "https://hooptactics.net/premium/offense/indexoffset.php",
+          "description": "The 'Set Play' is the staple of basketball. Uses teamwork and screening actions to create open shots. Graphically illustrated and analyzed in great detail including counter options.",
+          "key_principles": [
+            "Use screening actions to free shooters",
+            "Create systematic shot opportunities via teamwork",
+            "Include counter options for defensive adjustments",
+            "Execute within a structured framework"
+          ]
+        },
+        {
+          "id": "offense_motion",
+          "title": "Motion Offenses",
+          "url": "https://hooptactics.net/premium/offense/indexoffmotion.php",
+          "description": "Through constant player movement, average-sized teams can defeat more talented opponents. Requires unselfish attitudes and purposeful, patient movement to attack defenses.",
+          "key_principles": [
+            "Constant purposeful player movement",
+            "Unselfish play to create open shots for teammates",
+            "Patient attack — movement must have purpose",
+            "Integration of team as a single unit"
+          ]
+        },
+        {
+          "id": "offense_spread",
+          "title": "Spread Offenses",
+          "url": "https://hooptactics.net/premium/offense/indexoffspread.php",
+          "description": "Used to protect leads late in games or when mismatched. Spreads the court to expand defensive coverage area and run clock — but teams must still attack the basket to prevent aggressive defense.",
+          "key_principles": [
+            "Deploy to protect a hard-earned lead",
+            "Forces defense to cover maximum court area",
+            "Continue making basket cuts — don't just hold",
+            "Time-consuming but must stay threatening offensively"
+          ],
+          "use_cases": ["End-of-game protection", "Mismatch situations", "Clock management"]
+        },
+        {
+          "id": "offense_zone",
+          "title": "Zone Offenses",
+          "url": "https://hooptactics.net/premium/offense/indexoffzone.php",
+          "description": "Attacking zone defenses requires ball movement and total team effort — contrasting with the player movement needed against man-to-man defenses. Good shooting, fast breaks, and offensive rebounding are key.",
+          "key_principles": [
+            "Ball movement over player movement",
+            "Good outside shooting is essential",
+            "Leverage early offense and fast breaks",
+            "Offensive rebounding attacks zone gaps"
+          ]
+        },
+        {
+          "id": "offense_combination",
+          "title": "Combination Offenses",
+          "url": "https://hooptactics.net/premium/offense/indexoffcombo.php",
+          "description": "Secondary offenses designed to counter combination defenses, which are typically deployed to deny touches to outstanding players. Must be simple, easy to learn, and similar to primary offenses.",
+          "key_principles": [
+            "Keep combination offenses simple",
+            "Design plays to counter over-play and free scorers",
+            "Stay alert — combination defenses are surprise tactics",
+            "Practice these regularly even as secondary sets"
+          ]
+        },
+        {
+          "id": "offense_situations",
+          "title": "Offensive Situations",
+          "url": "https://hooptactics.net/premium/offense/indexoffsits.php",
+          "description": "Winning championships requires preparation down to the smallest detail. Covers out-of-bounds plays, free throws, press breaks, jump balls, last-shot situations, and clock management.",
+          "situations": [
+            "Out of bounds plays (baseline and sideline)",
+            "Free throw formations and tipping plays",
+            "Press break strategies",
+            "Attacking combination defenses",
+            "Jump ball situations",
+            "Last shot plays and clock management"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defensive_strategies",
+      "title": "Defensive Techniques & Strategies",
+      "url": "https://hooptactics.net/premium/defense/indexdefense.php",
+      "description": "Every contested shot, forced turnover, and disrupted offensive pattern is vital. Defensive strategies focus on confronting modern offenses, creating turnovers, eliminating isolations, and increasing defensive stops.",
+      "topics": [
+        {
+          "id": "defense_sos",
+          "title": "SOS Defense (Pressure Defense)",
+          "url": "https://hooptactics.net/premium/defense/indexdefsos.php",
+          "description": "SOS pressure defense disrupts potent offenses by dictating game tempo — striking first rather than reacting. Developed by NBA Defensive Guru Bob Kloppenburg.",
+          "key_principles": [
+            "Set the tempo — don't react to the opponent",
+            "Strike first with pressure tactics",
+            "Force opponents out of their comfort zone",
+            "Disrupt rhythm before plays develop"
+          ]
+        },
+        {
+          "id": "defense_person_to_person",
+          "title": "Disruptive Person-to-Person Defense",
+          "url": "https://hooptactics.net/premium/defense/indexdefdisruptive.php",
+          "description": "Man-to-man defense matches defenders against specific offensive players by size and ability. Three types: straight, switching, and sagging. Each variant has unique applications and assorted variations.",
+          "types": [
+            {
+              "name": "Straight Man-to-Man",
+              "description": "Each defender stays with their assigned player regardless of screens or movement"
+            },
+            {
+              "name": "Switching Man-to-Man",
+              "description": "Defenders switch assignments on screens to avoid getting beat; can create mismatches"
+            },
+            {
+              "name": "Sagging Man-to-Man",
+              "description": "Defenders sag off weaker shooters to provide help defense and clog the paint"
+            }
+          ]
+        },
+        {
+          "id": "defense_zone",
+          "title": "Zone Defenses",
+          "url": "https://hooptactics.net/premium/defense/indexdefzone.php",
+          "description": "Defenders guard specific court areas rather than individual players. Named by player alignment. Simpler to teach and learn — ideal when players lack athleticism or practice time is limited.",
+          "key_principles": [
+            "Assign players to areas, not individuals",
+            "Named by alignment (e.g., 2-3, 1-2-2, 3-2)",
+            "Easier to install than man-to-man",
+            "Effective when personnel lack individual quickness"
+          ],
+          "common_zones": [
+            "2-3 Zone",
+            "1-2-2 Zone",
+            "3-2 Zone",
+            "2-1-2 Zone",
+            "1-3-1 Zone"
+          ]
+        },
+        {
+          "id": "defense_combination",
+          "title": "Combination Defenses",
+          "url": "https://hooptactics.net/premium/defense/indexdefcombo.php",
+          "description": "Combination defenses can devastate unprepared teams. Timing is the most critical success factor. Often deployed as a surprise tactic to deny touches to outstanding offensive players.",
+          "key_principles": [
+            "Timing is the most critical factor",
+            "Best used as a surprise element",
+            "Must be practiced thoroughly to be effective",
+            "Target and limit star player's touches"
+          ],
+          "examples": [
+            "Box-and-One",
+            "Triangle-and-Two",
+            "Diamond-and-One"
+          ]
+        },
+        {
+          "id": "defense_transition",
+          "title": "Defensive Transition",
+          "url": "https://hooptactics.net/premium/defense/indexdefearly.php",
+          "description": "Good transition defense starts with good offense — taking care of the ball, taking quality shots, and maintaining defensive balance. The first four steps after a missed shot or turnover are decisive.",
+          "key_principles": [
+            "Good offense enables good transition defense",
+            "First four steps after turnover are critical",
+            "Players must SPRINT back and get SET",
+            "Getting back isn't enough — you must be set and ready"
+          ]
+        },
+        {
+          "id": "defense_half_court_press",
+          "title": "Half Court Presses",
+          "url": "https://hooptactics.net/premium/defense/indexdefhalfpress.php",
+          "description": "Extending the defense to half court is a potent weapon when used at the right moment. Effectiveness depends on timing and execution of individual defensive fundamentals. Type deployed varies with personnel.",
+          "key_principles": [
+            "Timing is critical for effectiveness",
+            "Must be built on solid individual fundamentals",
+            "Personnel determines which press to use",
+            "Use situationally — not as a constant scheme"
+          ]
+        },
+        {
+          "id": "defense_full_court_press",
+          "title": "Full Court Presses",
+          "url": "https://hooptactics.net/premium/defense/indexdeffullpress.php",
+          "description": "Full court pressure is a high-risk, high-reward weapon. Requires excellent conditioning, individual fundamentals, and proper timing. Can shift game momentum when deployed correctly.",
+          "key_principles": [
+            "Requires peak conditioning",
+            "Execution depends on individual fundamentals",
+            "Personnel-dependent — not all rosters can sustain it",
+            "Deploy situationally for maximum impact"
+          ],
+          "press_types": [
+            "Man-to-Man Full Court Press",
+            "Zone Full Court Press (1-2-1-1 Diamond, 2-2-1)",
+            "Run and Jump Press",
+            "Halfcourt Trap"
+          ]
+        },
+        {
+          "id": "defense_situations",
+          "title": "Defensive Situations",
+          "url": "https://hooptactics.net/premium/defense/indexdefsits.php",
+          "description": "Championship preparation goes to the smallest detail. Covers out-of-bounds defense, jump balls, defending star players ('Super Star' and 'Footer'), free throw boxing out, and last-shot defense.",
+          "situations": [
+            "Out of bounds defensive sets",
+            "Jump ball defensive strategies",
+            "Defending a 'Super Star' scorer",
+            "Defending a dominant post player ('Footer')",
+            "Boxing out on free throws",
+            "Last shot defense"
+          ]
+        },
+        {
+          "id": "defense_disrupting_set_offenses",
+          "title": "Disrupting Commonly Used Offenses",
+          "url": "https://hooptactics.net/premium/defense/indexdefplays.php",
+          "description": "Teams will face many common offensive sets repeatedly. These must be prepared for on the practice court before game time. Custom-designed defensive schemes for each common offense provide a competitive edge.",
+          "key_principles": [
+            "Scout and prepare for opponent's common sets",
+            "Practice defensive counters in advance",
+            "Design custom disruptions for each offensive scheme",
+            "Preparation eliminates in-game surprises"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "player_development",
+      "title": "Player Development & Performance",
+      "url": "https://hooptactics.net/premium/player/indexplayer.php",
+      "description": "Basketball requires integration of individual talent into unselfish team play. Player development covers physical preparation, smart practice habits, playing intelligence, and skill development on both ends of the floor.",
+      "topics": [
+        {
+          "id": "player_prerequisites",
+          "title": "Player Prerequisites",
+          "url": "https://hooptactics.net/premium/player/indexplaprereq.php",
+          "description": "Being an athlete goes beyond wearing a uniform. True athleticism demands physical, mental, and spiritual preparation. What is done off the court is just as important as what happens on it.",
+          "key_principles": [
+            "Prepare physically, mentally, and spiritually",
+            "Rest and diet are as important as exercise",
+            "Off-court habits shape on-court performance",
+            "Take responsibility — being on a team carries weight"
+          ]
+        },
+        {
+          "id": "player_practicing_smart",
+          "title": "Practicing Smart",
+          "url": "https://hooptactics.net/premium/player/indexplapractice.php",
+          "description": "The best way to learn basketball is to practice basketball. But pay attention to detail — bad habits can be practiced as easily as good ones. Improvement requires a well-planned program of exercise, rest, and diet over time.",
+          "key_principles": [
+            "Precise execution and footwork are essential",
+            "Bad habits are as easily grooved as good ones",
+            "Improvement is gradual — trust the process",
+            "Use a structured plan of exercise, rest, and diet"
+          ]
+        },
+        {
+          "id": "player_playing_intelligently",
+          "title": "Playing Intelligently",
+          "url": "https://hooptactics.net/premium/player/indexplaplaying.php",
+          "description": "Successful players gain competitive advantage through smart play. Performance depends on correct execution of fundamentals and proper timing. Skills are worthless unless applied correctly.",
+          "key_principles": [
+            "Intelligence provides a competitive edge",
+            "Correct timing amplifies all skills",
+            "Fundamentals correctly applied beat raw talent alone",
+            "Make smart reads and decisions in real time"
+          ]
+        },
+        {
+          "id": "player_offensive_skills",
+          "title": "Offensive Skill Development",
+          "url": "https://hooptactics.net/premium/player/indexplaoffskills.php",
+          "description": "Basketball is both a team and individual game. Improving individual offensive skills directly improves team success. Fundamental skills determine who succeeds and fails regardless of size or conditioning.",
+          "skill_areas": [
+            "Ball handling and dribbling",
+            "Shooting mechanics and form",
+            "Finishing at the rim",
+            "Passing accuracy and decision-making",
+            "Screening technique",
+            "Cutting and movement without the ball",
+            "Post play and footwork"
+          ]
+        },
+        {
+          "id": "player_defensive_skills",
+          "title": "Defensive Skill Development",
+          "url": "https://hooptactics.net/premium/player/indexpladefskills.php",
+          "description": "Any defense's success is totally dependent on individual skills. Defensive fundamentals must be broken down and practiced constantly at all levels.",
+          "skill_areas": [
+            "Guarding the ball handler",
+            "Guarding a player without the ball",
+            "Defending cutters",
+            "Guarding post players",
+            "Boxing out and rebounding on shots"
+          ]
+        },
+        {
+          "id": "player_off_season",
+          "title": "Off Season Development",
+          "url": "https://hooptactics.net/premium/player/indexplaoffseason.php",
+          "description": "From October to April, teams are made. From April to October, individual players are made. The off-season is when players improve individual offensive and defensive skills while recovering mentally and physically.",
+          "key_principles": [
+            "Use off-season to build individual skills",
+            "Recover mentally and physically from the season",
+            "Focus on weaknesses identified during the season",
+            "Build a foundation for next season's team play"
+          ]
+        }
+      ]
+    }
+  ],
+  "tactical_glossary": {
+    "offense": {
+      "early_offense": "Advancing the ball before the defense can organize; targets quick shots or lay-ups",
+      "set_play": "A scripted play using screens and movement to generate a specific shot",
+      "motion_offense": "Continuous purposeful movement by all five players to create scoring opportunities",
+      "spread_offense": "Spacing players wide to protect leads and extend defensive coverage area",
+      "zone_attack": "Ball-movement-based offense designed to probe and exploit gaps in zone defenses",
+      "press_break": "Organized system for advancing the ball against full- or half-court pressure",
+      "pick_and_roll": "Screener sets a block for the ball handler then rolls to the basket for a pass",
+      "pick_and_pop": "Screener sets a block then relocates to an open perimeter spot for a jump shot",
+      "isolation": "Clearing space for a single player to attack their defender one-on-one",
+      "continuity_offense": "An offense with built-in repetitive actions that continues until a shot is generated"
+    },
+    "defense": {
+      "man_to_man": "Each defender is assigned a specific offensive player to guard",
+      "zone_defense": "Defenders guard assigned court areas rather than individual players",
+      "combination_defense": "Blends man-to-man and zone principles; e.g., Box-and-One",
+      "help_defense": "Secondary defenders rotating to assist when a teammate is beaten",
+      "trap": "Two defenders simultaneously converging on the ball handler to force a turnover",
+      "hedge": "Big man momentarily steps out to slow the ball handler on a pick-and-roll",
+      "switch": "Defenders exchange assignments when a screen is set",
+      "denial_defense": "Aggressively preventing the ball from reaching a specific receiver",
+      "sag_defense": "Defender drops off a weak shooter to provide interior help",
+      "transition_defense": "Defensive principles applied when converting from offense to defense"
+    },
+    "general": {
+      "screen": "An offensive player legally stands still to block a defender's path",
+      "curl_cut": "Cutter wraps tightly around a screen toward the basket",
+      "flare_cut": "Cutter moves away from a screen toward the three-point line",
+      "backdoor_cut": "Cutter quickly reverses toward the basket when overplayed by a defender",
+      "skip_pass": "Long cross-court pass that bypasses one or more defenders",
+      "ball_reversal": "Passing the ball from one side of the court to the other to shift the defense",
+      "spacing": "Optimal positioning of offensive players to maximize passing and driving lanes",
+      "paint_touches": "Number of times the ball enters the key area; important for creating defensive collapses",
+      "closeout": "Defender rapidly closing distance on an open shooter while under control",
+      "box_out": "Defensive or offensive player gaining rebounding position by sealing an opponent"
+    }
+  },
+  "metadata": {
+    "total_sections": 5,
+    "total_topics": 32,
+    "coverage": [
+      "Basketball Basics (10 topics)",
+      "Coaching Strategies (8 topics)",
+      "Offensive Strategies (7 topics)",
+      "Defensive Strategies (9 topics)",
+      "Player Development (6 topics)"
+    ],
+    "suitable_for": [
+      "NBA and professional coaches",
+      "College and high school coaches",
+      "Youth league coaches",
+      "Players seeking self-improvement",
+      "Basketball analysts and fans"
+    ]
+  }
+}

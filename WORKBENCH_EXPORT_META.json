@@ -1,0 +1,11 @@
+{
+  "source": "thinkermaker-work-bench",
+  "projectId": "9ea864e6-4261-42c5-a561-892c0fb85d6f",
+  "name": "Basketball App",
+  "slug": "basketball-app",
+  "zipProfile": "basketball",
+  "status": "active",
+  "createdAt": "2026-03-27T07:43:17.765382+00:00",
+  "exportedAt": "2026-03-28T04:27:38.948Z",
+  "note": "Bundled integration UI + Labs API routes (basketball) copied from Work Bench."
+}

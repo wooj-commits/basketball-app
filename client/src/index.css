@@ -1,8 +1,27 @@
+/* Paint the full canvas dark so iPhone safe-area / status strip isn’t the default white (viewport-fit=cover). */
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background: #000;
+	min-height: 100%;
+}
+
+#root {
+	min-height: 100vh;
+	min-height: 100dvh;
+	background: #000;
+}
+
 html,
 body,
 #root {
 	height: 100%;
-	margin: 0;
+}
+
+/* Optional: pad a top bar below the notch — use className="hoops-top-safe" on the first header block if needed */
+.hoops-top-safe {
+	padding-top: env(safe-area-inset-top, 0px);
 }
 
 /* Home-screen / installed PWA: respect notch + translucent iOS status bar */

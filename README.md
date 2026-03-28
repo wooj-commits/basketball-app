@@ -33,6 +33,51 @@ npm run dev
 
 Open the URL Vite prints (e.g. http://localhost:5173). Vite proxies `/api/*` to http://localhost:4000.
 
+## iOS app (Capacitor)
+
+The React client is wrapped as a **native iOS shell** (WKWebView) with [Capacitor](https://capacitorjs.com/). You keep the same UI and Supabase logic; the phone runs the built web bundle inside an Xcode project.
+
+### Prerequisites (on your Mac)
+
+- **Xcode** from the App Store (with iOS platform + command-line tools).
+- **CocoaPods**: `brew install cocoapods` (Capacitor’s `cap add ios` uses it).
+
+### One-time: add the iOS project
+
+From the repo root:
+
+```bash
+cd client
+npm install
+npm run build
+npx cap add ios
+npx cap sync ios
+```
+
+Or after `client/ios` exists, from the repo root:
+
+```bash
+npm run ios:sync
+npm run ios:open
+```
+
+That opens **Xcode**. Pick your **Team** under Signing & Capabilities, choose your **iPhone**, and Run (▶).
+
+### API URL on a real iPhone
+
+`localhost` on the phone is **not** your Mac. Before `npm run build` / `npm run cap:sync`, set production env vars so the bundle talks to a reachable API (deploy the Express server or use your Mac’s LAN IP with care):
+
+Create `client/.env.production` (not committed; mirror `client/.env.example`) with at least:
+
+- `VITE_API_BASE_URL` — `https://…` origin of your API (recommended), or `http://192.168.x.x:4000` for same-Wi‑Fi testing (HTTP may require extra App Transport Security tweaks in Xcode).
+- `VITE_BASKETBALL_SUPABASE_URL` and `VITE_BASKETBALL_SUPABASE_ANON_KEY` — same values you use for web.
+
+Then rebuild: `npm run cap:sync` from `client` (or `npm run ios:sync` from the repo root).
+
+### App ID / name
+
+Edit `client/capacitor.config.ts` (`appId`, `appName`) before shipping to TestFlight or the App Store.
+
 ## New GitHub repository
 
 1. Unzip this archive and `cd` into the project folder (`client/` and `server/` should be visible).

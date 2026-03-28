@@ -5,3 +5,7 @@ dist
 .env
 .env.local
 .env.*.local
+
+# Capacitor iOS — regenerated with `pod install`; keep the Xcode project committed if you want
+ios/App/Pods/
+ios/App/build/

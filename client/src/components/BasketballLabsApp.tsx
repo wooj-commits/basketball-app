@@ -51,8 +51,8 @@ import basketballLabsHero from "../assets/basketball-labs-hero.webp";
 const BASKETBALL_SUPABASE_REQUIRED_MSG =
 	"Hoops could not load Supabase settings. Either set VITE_BASKETBALL_SUPABASE_URL and VITE_BASKETBALL_SUPABASE_ANON_KEY for the client build, or set BASKETBALL_SUPABASE_URL, BASKETBALL_SUPABASE_ANON_KEY, and BASKETBALL_SUPABASE_SERVICE_ROLE_KEY on your API (GET /api/labs/basketball/public-config). For static hosting (e.g. Vercel) with a separate API, set VITE_API_BASE_URL or VITE_BASKETBALL_API_BASE_URL to the API origin on the frontend build, and add this site to CORS_ORIGINS on the server. Run server/migrations/basketball_hoops_supabase.sql, enable Email (Auth → Providers), and restart the API (see server/.env.example).";
 
-/** OpenRouter free model for basketball coach chat — https://openrouter.ai/qwen/qwen3-coder:free */
-const BASKETBALL_COACH_OPENROUTER_MODEL = "qwen/qwen3-coder:free";
+/** OpenRouter free model for basketball coach chat — https://openrouter.ai/nvidia/nemotron-3-super-120b-a12b:free */
+const BASKETBALL_COACH_OPENROUTER_MODEL = "nvidia/nemotron-3-super-120b-a12b:free";
 
 export type BasketballGameStat = {
 	id: string;

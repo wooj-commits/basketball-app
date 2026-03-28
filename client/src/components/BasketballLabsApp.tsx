@@ -117,16 +117,56 @@ function optionalScoreInputValue(v: number | null): string {
 	return v === null ? "" : String(v);
 }
 
+/** Non-negative integers only; empty field → null (no “0” placeholder in UI). */
 function onOptionalScoreInputChange(setter: (n: number | null) => void) {
 	return (e: React.ChangeEvent<HTMLInputElement>) => {
-		const t = e.target.value.trim();
-		if (t === "") {
+		const digits = e.target.value.replace(/\D/g, "");
+		if (digits === "") {
 			setter(null);
 			return;
 		}
-		const n = Number(t);
-		if (!Number.isFinite(n) || n < 0) return;
-		setter(Math.min(999, Math.floor(n)));
+		const n = parseInt(digits, 10);
+		if (Number.isNaN(n)) {
+			setter(null);
+			return;
+		}
+		setter(Math.min(999, n));
+	};
+}
+
+function nonNegIntNullableInputValue(v: number | null): string {
+	return v === null ? "" : String(v);
+}
+
+function onNonNegIntNullableChange(setter: React.Dispatch<React.SetStateAction<number | null>>) {
+	return (e: React.ChangeEvent<HTMLInputElement>) => {
+		const digits = e.target.value.replace(/\D/g, "");
+		if (digits === "") {
+			setter(null);
+			return;
+		}
+		const n = parseInt(digits, 10);
+		if (Number.isNaN(n)) {
+			setter(null);
+			return;
+		}
+		setter(Math.min(999, Math.max(0, n)));
+	};
+}
+
+function onNonNegIntChange(setter: React.Dispatch<React.SetStateAction<number>>) {
+	return (e: React.ChangeEvent<HTMLInputElement>) => {
+		const digits = e.target.value.replace(/\D/g, "");
+		if (digits === "") {
+			setter(0);
+			return;
+		}
+		const n = parseInt(digits, 10);
+		if (Number.isNaN(n)) {
+			setter(0);
+			return;
+		}
+		setter(Math.min(999, Math.max(0, n)));
 	};
 }
 
@@ -1224,19 +1264,19 @@ const BasketballLabsApp = () => {
 	const hasViteBasketballConfig = hasViteBasketballSupabaseConfig();
 	const [games, setGames] = useState<BasketballGameStat[]>([]);
 	const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
-	const [points, setPoints] = useState(0);
-	const [rebounds, setRebounds] = useState(0);
-	const [assists, setAssists] = useState(0);
-	const [steals, setSteals] = useState(0);
-	const [blocks, setBlocks] = useState(0);
-	const [turnovers, setTurnovers] = useState(0);
-	const [minutes, setMinutes] = useState(0);
-	const [shotsMade, setShotsMade] = useState(0);
-	const [shotsAttempted, setShotsAttempted] = useState(0);
-	const [threesMade, setThreesMade] = useState(0);
-	const [threesAttempted, setThreesAttempted] = useState(0);
-	const [freeThrowsMade, setFreeThrowsMade] = useState(0);
-	const [freeThrowsAttempted, setFreeThrowsAttempted] = useState(0);
+	const [points, setPoints] = useState<number | null>(null);
+	const [rebounds, setRebounds] = useState<number | null>(null);
+	const [assists, setAssists] = useState<number | null>(null);
+	const [steals, setSteals] = useState<number | null>(null);
+	const [blocks, setBlocks] = useState<number | null>(null);
+	const [turnovers, setTurnovers] = useState<number | null>(null);
+	const [minutes, setMinutes] = useState<number | null>(null);
+	const [shotsMade, setShotsMade] = useState<number | null>(null);
+	const [shotsAttempted, setShotsAttempted] = useState<number | null>(null);
+	const [threesMade, setThreesMade] = useState<number | null>(null);
+	const [threesAttempted, setThreesAttempted] = useState<number | null>(null);
+	const [freeThrowsMade, setFreeThrowsMade] = useState<number | null>(null);
+	const [freeThrowsAttempted, setFreeThrowsAttempted] = useState<number | null>(null);
 	const [teammateSlots, setTeammateSlots] = useState<TeammateSlotRow[]>(() => [
 		{ id: randomUuid(), value: "" },
 	]);
@@ -1458,19 +1498,19 @@ const BasketballLabsApp = () => {
 			date,
 			myTeamScore,
 			opponentScore,
-			points: Number(points) || 0,
-			rebounds: Number(rebounds) || 0,
-			assists: Number(assists) || 0,
-			steals: Number(steals) || 0,
-			blocks: Number(blocks) || 0,
-			turnovers: Number(turnovers) || 0,
-			minutes: Number(minutes) || 0,
-			shotsMade: Number(shotsMade) || 0,
-			shotsAttempted: Number(shotsAttempted) || 0,
-			threesMade: Number(threesMade) || 0,
-			threesAttempted: Number(threesAttempted) || 0,
-			freeThrowsMade: Number(freeThrowsMade) || 0,
-			freeThrowsAttempted: Number(freeThrowsAttempted) || 0,
+			points: points ?? 0,
+			rebounds: rebounds ?? 0,
+			assists: assists ?? 0,
+			steals: steals ?? 0,
+			blocks: blocks ?? 0,
+			turnovers: turnovers ?? 0,
+			minutes: minutes ?? 0,
+			shotsMade: shotsMade ?? 0,
+			shotsAttempted: shotsAttempted ?? 0,
+			threesMade: threesMade ?? 0,
+			threesAttempted: threesAttempted ?? 0,
+			freeThrowsMade: freeThrowsMade ?? 0,
+			freeThrowsAttempted: freeThrowsAttempted ?? 0,
 			teammates: persistedTeammatesFromSlots(teammateSlots),
 			notes: notes.trim(),
 			result,
@@ -1495,6 +1535,19 @@ const BasketballLabsApp = () => {
 			setResult("W");
 			setMyTeamScore(null);
 			setOpponentScore(null);
+			setPoints(null);
+			setRebounds(null);
+			setAssists(null);
+			setSteals(null);
+			setBlocks(null);
+			setTurnovers(null);
+			setMinutes(null);
+			setShotsMade(null);
+			setShotsAttempted(null);
+			setThreesMade(null);
+			setThreesAttempted(null);
+			setFreeThrowsMade(null);
+			setFreeThrowsAttempted(null);
 			setActiveTab("games");
 		} catch (err) {
 			setDbError(err instanceof Error ? err.message : "Could not save game.");
@@ -1926,26 +1979,24 @@ const BasketballLabsApp = () => {
 					<HoopsFieldChrome label="My team" htmlFor="hoops-new-my-team-score" wideLabel stat>
 						<Form.Control
 							id="hoops-new-my-team-score"
-							type="number"
-							min={0}
-							max={999}
+							type="text"
 							inputMode="numeric"
+							autoComplete="off"
+							spellCheck={false}
 							value={optionalScoreInputValue(myTeamScore)}
 							onChange={onOptionalScoreInputChange(setMyTeamScore)}
-							placeholder="—"
 							className="hoops-field-chrome-input hoops-field-chrome-input--no-spinner border-0 shadow-none"
 						/>
 					</HoopsFieldChrome>
 					<HoopsFieldChrome label="Opponent" htmlFor="hoops-new-opponent-score" wideLabel stat>
 						<Form.Control
 							id="hoops-new-opponent-score"
-							type="number"
-							min={0}
-							max={999}
+							type="text"
 							inputMode="numeric"
+							autoComplete="off"
+							spellCheck={false}
 							value={optionalScoreInputValue(opponentScore)}
 							onChange={onOptionalScoreInputChange(setOpponentScore)}
-							placeholder="—"
 							className="hoops-field-chrome-input hoops-field-chrome-input--no-spinner border-0 shadow-none"
 						/>
 					</HoopsFieldChrome>
@@ -1991,10 +2042,13 @@ const BasketballLabsApp = () => {
 					<HoopsFieldChrome key={label} label={label} htmlFor={`hoops-new-stat-${label}`} stat>
 						<Form.Control
 							id={`hoops-new-stat-${label}`}
-							type="number"
-							min={0}
-							value={val}
-							onChange={(e) => setVal(Number(e.target.value) || 0)}
+							type="text"
+							inputMode="numeric"
+							pattern="[0-9]*"
+							autoComplete="off"
+							spellCheck={false}
+							value={nonNegIntNullableInputValue(val)}
+							onChange={onNonNegIntNullableChange(setVal)}
 							className="hoops-field-chrome-input hoops-field-chrome-input--no-spinner border-0 shadow-none"
 						/>
 					</HoopsFieldChrome>
@@ -3555,26 +3609,24 @@ const BasketballLabsApp = () => {
 								<HoopsFieldChrome label="My team" htmlFor="hoops-edit-my-team-score" wideLabel stat modal>
 									<Form.Control
 										id="hoops-edit-my-team-score"
-										type="number"
-										min={0}
-										max={999}
+										type="text"
 										inputMode="numeric"
+										autoComplete="off"
+										spellCheck={false}
 										value={optionalScoreInputValue(editMyTeamScore)}
 										onChange={onOptionalScoreInputChange(setEditMyTeamScore)}
-										placeholder="—"
 										className="hoops-field-chrome-input hoops-field-chrome-input--no-spinner border-0 shadow-none"
 									/>
 								</HoopsFieldChrome>
 								<HoopsFieldChrome label="Opponent" htmlFor="hoops-edit-opponent-score" wideLabel stat modal>
 									<Form.Control
 										id="hoops-edit-opponent-score"
-										type="number"
-										min={0}
-										max={999}
+										type="text"
 										inputMode="numeric"
+										autoComplete="off"
+										spellCheck={false}
 										value={optionalScoreInputValue(editOpponentScore)}
 										onChange={onOptionalScoreInputChange(setEditOpponentScore)}
-										placeholder="—"
 										className="hoops-field-chrome-input hoops-field-chrome-input--no-spinner border-0 shadow-none"
 									/>
 								</HoopsFieldChrome>
@@ -3620,10 +3672,13 @@ const BasketballLabsApp = () => {
 								<HoopsFieldChrome key={label} label={label} htmlFor={`hoops-edit-stat-${label}`} stat>
 									<Form.Control
 										id={`hoops-edit-stat-${label}`}
-										type="number"
-										min={0}
-										value={val}
-										onChange={(e) => setVal(Number(e.target.value) || 0)}
+										type="text"
+										inputMode="numeric"
+										pattern="[0-9]*"
+										autoComplete="off"
+										spellCheck={false}
+										value={String(val)}
+										onChange={onNonNegIntChange(setVal)}
 										className="hoops-field-chrome-input hoops-field-chrome-input--no-spinner border-0 shadow-none"
 									/>
 								</HoopsFieldChrome>

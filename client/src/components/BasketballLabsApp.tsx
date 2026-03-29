@@ -27,6 +27,7 @@ import {
 	TrendingUp,
 	Trophy,
 	UserRound,
+	WifiOff,
 	X,
 	Zap,
 } from "lucide-react";
@@ -48,6 +49,15 @@ import { formatHoopsAccountLabel, isHoopsPinSessionUser } from "../lib/basketbal
 import BasketballPinAuth from "./BasketballPinAuth";
 import basketballLabsHero from "../assets/basketball-labs-hero.webp";
 import clickboardImg from "../assets/clickboard.png";
+import { useNavigatorOnline } from "../hooks/useNavigatorOnline";
+import {
+	appendPendingOp,
+	clearHoopsOfflineStorage,
+	readGamesSnapshot,
+	readPendingOps,
+	writeGamesSnapshot,
+	writePendingOps,
+} from "../lib/hoopsOfflineStorage";
 
 const BASKETBALL_SUPABASE_REQUIRED_MSG =
 	"Hoops could not load Supabase settings. Either set VITE_BASKETBALL_SUPABASE_URL and VITE_BASKETBALL_SUPABASE_ANON_KEY for the client build, or set BASKETBALL_SUPABASE_URL, BASKETBALL_SUPABASE_ANON_KEY, and BASKETBALL_SUPABASE_SERVICE_ROLE_KEY on your API (GET /api/labs/basketball/public-config). For static hosting (e.g. Vercel) with a separate API, set VITE_API_BASE_URL or VITE_BASKETBALL_API_BASE_URL to the API origin on the frontend build, and add this site to CORS_ORIGINS on the server. Run server/migrations/basketball_hoops_supabase.sql, enable Email (Auth → Providers), and restart the API (see server/.env.example).";
@@ -282,6 +292,13 @@ function gameToRow(game: BasketballGameStat, userId: string): Record<string, unk
 
 function rowToGame(row: Record<string, unknown>): BasketballGameStat | null {
 	return parseGameRecord(row);
+}
+
+/** `null` = no snapshot on device; `[]` = valid empty cache. */
+function gamesFromSnapshotForUser(userId: string): BasketballGameStat[] | null {
+	const raw = readGamesSnapshot(userId);
+	if (raw === null) return null;
+	return raw.map(parseGameRecord).filter((g): g is BasketballGameStat => g !== null);
 }
 
 /** `YYYY-MM` from ISO date string, or a fallback key for sorting/grouping. */
@@ -1257,6 +1274,9 @@ const BasketballLabsApp = () => {
 	const [hoopsAuthReady, setHoopsAuthReady] = useState(
 		() => !hasViteBasketballConfig || !isBasketballSupabaseConfigured()
 	);
+	const [hoopsUserId, setHoopsUserId] = useState<string | null>(null);
+	const [syncNotice, setSyncNotice] = useState<string | null>(null);
+	const isOnline = useNavigatorOnline();
 	const [hoopsConfigHint, setHoopsConfigHint] = useState<string | null>(null);
 	const [activeTab, setActiveTab] = useState<HoopsTab>("home");
 	/** Tab user was on before opening New game — back arrow returns here. */
@@ -1294,6 +1314,44 @@ const BasketballLabsApp = () => {
 	const importInputRef = useRef<HTMLInputElement>(null);
 	const coachChatTextareaRef = useRef<HTMLTextAreaElement | null>(null);
 	const removeGameAnimTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const wasOnlineRef = useRef<boolean | null>(null);
+	const hoopsUserIdRef = useRef<string | null>(null);
+
+	const flushPendingToSupabase = useCallback(async (userId: string) => {
+		const pending = readPendingOps(userId);
+		if (pending.length === 0) return { ok: true as const };
+		const sb = getBasketballSupabase();
+		const {
+			data: { session },
+		} = await sb.auth.getSession();
+		if (!session?.user || session.user.id !== userId) {
+			return { ok: false as const, error: "Not signed in." };
+		}
+		for (const op of pending) {
+			if (op.type === "insert") {
+				const game = parseGameRecord(op.game);
+				if (!game) continue;
+				const { error } = await sb.from("basketball_games").insert(gameToRow(game, userId));
+				if (error) return { ok: false as const, error: error.message };
+			} else if (op.type === "update") {
+				const game = parseGameRecord(op.game);
+				if (!game) return { ok: false as const, error: "Could not read a game in the offline queue." };
+				const full = gameToRow(game, userId);
+				const { id: _rowId, ...updates } = full;
+				const { error } = await sb
+					.from("basketball_games")
+					.update(updates)
+					.eq("id", game.id)
+					.eq("user_id", userId);
+				if (error) return { ok: false as const, error: error.message };
+			} else if (op.type === "delete") {
+				const { error } = await sb.from("basketball_games").delete().eq("id", op.id).eq("user_id", userId);
+				if (error) return { ok: false as const, error: error.message };
+			}
+		}
+		writePendingOps(userId, []);
+		return { ok: true as const };
+	}, []);
 
 	useLayoutEffect(() => {
 		if (!editTarget) return;
@@ -1337,6 +1395,7 @@ const BasketballLabsApp = () => {
 
 			if (!session?.user) {
 				if (run !== seq) return;
+				setHoopsUserId(null);
 				setHoopsAccountLabel(null);
 				setGames([]);
 				setDbError(null);
@@ -1357,9 +1416,37 @@ const BasketballLabsApp = () => {
 			}
 
 			if (run !== seq) return;
+			const userId = session.user.id;
+			setHoopsUserId(userId);
 			setHoopsAccountLabel(formatHoopsAccountLabel(session.user));
 			setGamesLoading(true);
 			setDbError(null);
+
+			if (typeof navigator !== "undefined" && !navigator.onLine) {
+				const cached = gamesFromSnapshotForUser(userId);
+				if (cached !== null) {
+					setGames(cached);
+					setDbError(null);
+				} else {
+					setGames([]);
+					setDbError(null);
+				}
+				setGamesLoading(false);
+				setHoopsAuthReady(true);
+				return;
+			}
+
+			const flush = await flushPendingToSupabase(userId);
+			if (run !== seq) return;
+			if (!flush.ok) {
+				setDbError(flush.error);
+				const cached = gamesFromSnapshotForUser(userId);
+				if (cached !== null) setGames(cached);
+				else setGames([]);
+				setGamesLoading(false);
+				setHoopsAuthReady(true);
+				return;
+			}
 
 			const { data, error } = await sb
 				.from("basketball_games")
@@ -1369,13 +1456,20 @@ const BasketballLabsApp = () => {
 			if (run !== seq) return;
 
 			if (error) {
-				setDbError(error.message);
-				setGames([]);
+				const cached = gamesFromSnapshotForUser(userId);
+				if (cached !== null) {
+					setGames(cached);
+					setDbError(null);
+				} else {
+					setDbError(error.message);
+					setGames([]);
+				}
 			} else {
 				const loaded = (data ?? [])
 					.map((r) => rowToGame(r as Record<string, unknown>))
 					.filter((g): g is BasketballGameStat => g !== null);
 				setGames(loaded);
+				writeGamesSnapshot(userId, loaded);
 				setDbError(null);
 			}
 			setGamesLoading(false);
@@ -1392,7 +1486,66 @@ const BasketballLabsApp = () => {
 			seq = -1;
 			subscription.unsubscribe();
 		};
-	}, [configBootstrapDone]);
+	}, [configBootstrapDone, flushPendingToSupabase]);
+
+	useEffect(() => {
+		hoopsUserIdRef.current = hoopsUserId;
+	}, [hoopsUserId]);
+
+	useEffect(() => {
+		if (wasOnlineRef.current === null) {
+			wasOnlineRef.current = isOnline;
+			return;
+		}
+		const prev = wasOnlineRef.current;
+		wasOnlineRef.current = isOnline;
+		const reconnected = prev === false && isOnline === true;
+		if (!reconnected) return;
+		if (!configBootstrapDone || !isBasketballSupabaseConfigured()) return;
+		const userId = hoopsUserIdRef.current;
+		if (!userId) return;
+
+		void (async () => {
+			const pending = readPendingOps(userId);
+			const hadPending = pending.length > 0;
+			setSyncNotice(hadPending ? "Back online. Syncing…" : "Back online. Updating…");
+			try {
+				if (hadPending) {
+					const flush = await flushPendingToSupabase(userId);
+					if (!flush.ok) {
+						setDbError(flush.error);
+						setSyncNotice(null);
+						return;
+					}
+				}
+				const sb = getBasketballSupabase();
+				const { data, error } = await sb
+					.from("basketball_games")
+					.select("*")
+					.order("game_date", { ascending: false });
+				if (error) throw new Error(error.message);
+				const loaded = (data ?? [])
+					.map((r) => rowToGame(r as Record<string, unknown>))
+					.filter((g): g is BasketballGameStat => g !== null);
+				setGames(loaded);
+				writeGamesSnapshot(userId, loaded);
+				setDbError(null);
+				setSyncNotice(hadPending ? "All synced." : "Up to date.");
+			} catch {
+				setSyncNotice(null);
+			}
+		})();
+	}, [isOnline, configBootstrapDone, flushPendingToSupabase]);
+
+	useEffect(() => {
+		if (!syncNotice) return;
+		const t = window.setTimeout(() => setSyncNotice(null), 3200);
+		return () => window.clearTimeout(t);
+	}, [syncNotice]);
+
+	useEffect(() => {
+		if (!isOnline) setSyncNotice(null);
+	}, [isOnline]);
 
 	useEffect(() => {
 		return () => {
@@ -1467,10 +1620,25 @@ const BasketballLabsApp = () => {
 				data: { session },
 			} = await sb.auth.getSession();
 			if (!session?.user) throw new Error("Not signed in. Refresh the page and try again.");
-			const { error } = await sb.from("basketball_games").insert(gameToRow(game, session.user.id));
-			if (error) throw error;
-			setGames((prev) => [game, ...prev]);
-			setDbError(null);
+			const uid = session.user.id;
+			if (typeof navigator !== "undefined" && !navigator.onLine) {
+				setGames((prev) => {
+					const next = [game, ...prev];
+					writeGamesSnapshot(uid, next);
+					return next;
+				});
+				appendPendingOp(uid, { type: "insert", game: { ...game } });
+				setDbError(null);
+			} else {
+				const { error } = await sb.from("basketball_games").insert(gameToRow(game, uid));
+				if (error) throw error;
+				setGames((prev) => {
+					const next = [game, ...prev];
+					writeGamesSnapshot(uid, next);
+					return next;
+				});
+				setDbError(null);
+			}
 			setTeammateSlots([{ id: randomUuid(), value: "" }]);
 			setNotes("");
 			setResult("W");
@@ -1509,13 +1677,27 @@ const BasketballLabsApp = () => {
 				data: { session },
 			} = await sb.auth.getSession();
 			if (!session?.user) throw new Error("Not signed in.");
-			const { error } = await sb
-				.from("basketball_games")
-				.delete()
-				.eq("id", id)
-				.eq("user_id", session.user.id);
-			if (error) throw error;
-			setGames((prev) => prev.filter((g) => g.id !== id));
+			const uid = session.user.id;
+			if (typeof navigator !== "undefined" && !navigator.onLine) {
+				setGames((prev) => {
+					const next = prev.filter((g) => g.id !== id);
+					writeGamesSnapshot(uid, next);
+					return next;
+				});
+				appendPendingOp(uid, { type: "delete", id });
+			} else {
+				const { error } = await sb
+					.from("basketball_games")
+					.delete()
+					.eq("id", id)
+					.eq("user_id", uid);
+				if (error) throw error;
+				setGames((prev) => {
+					const next = prev.filter((g) => g.id !== id);
+					writeGamesSnapshot(uid, next);
+					return next;
+				});
+			}
 		} catch (err) {
 			setDbError(err instanceof Error ? err.message : "Could not delete game.");
 		}
@@ -1582,17 +1764,33 @@ const BasketballLabsApp = () => {
 				data: { session },
 			} = await sb.auth.getSession();
 			if (!session?.user) throw new Error("Not signed in.");
-			const full = gameToRow(next, session.user.id);
-			const { id: _rowId, ...updates } = full;
-			const { error } = await sb
-				.from("basketball_games")
-				.update(updates)
-				.eq("id", next.id)
-				.eq("user_id", session.user.id);
-			if (error) throw error;
-			setGames((prev) => prev.map((g) => (g.id === next.id ? next : g)));
-			setDbError(null);
-			setEditTarget(null);
+			const uid = session.user.id;
+			if (typeof navigator !== "undefined" && !navigator.onLine) {
+				setGames((prev) => {
+					const n = prev.map((g) => (g.id === next.id ? next : g));
+					writeGamesSnapshot(uid, n);
+					return n;
+				});
+				appendPendingOp(uid, { type: "update", game: { ...next } });
+				setDbError(null);
+				setEditTarget(null);
+			} else {
+				const full = gameToRow(next, uid);
+				const { id: _rowId, ...updates } = full;
+				const { error } = await sb
+					.from("basketball_games")
+					.update(updates)
+					.eq("id", next.id)
+					.eq("user_id", uid);
+				if (error) throw error;
+				setGames((prev) => {
+					const n = prev.map((g) => (g.id === next.id ? next : g));
+					writeGamesSnapshot(uid, n);
+					return n;
+				});
+				setDbError(null);
+				setEditTarget(null);
+			}
 		} catch (err) {
 			setDbError(err instanceof Error ? err.message : "Could not save changes.");
 		} finally {
@@ -1601,6 +1799,10 @@ const BasketballLabsApp = () => {
 	};
 
 	const exportGamesJson = () => {
+		if (typeof navigator !== "undefined" && !navigator.onLine) {
+			setDbError("Export is unavailable while you're offline. Connect to the internet to export your log.");
+			return;
+		}
 		try {
 			const doc = { version: 1, games };
 			const blob = new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" });
@@ -1623,6 +1825,10 @@ const BasketballLabsApp = () => {
 		reader.onload = () => {
 			void (async () => {
 				try {
+					if (typeof navigator !== "undefined" && !navigator.onLine) {
+						setDbError("Import is unavailable while you're offline. Connect to the internet to import a backup.");
+						return;
+					}
 					const parsed = JSON.parse(reader.result as string) as { games?: unknown } | unknown[];
 					const arr = Array.isArray(parsed)
 						? parsed
@@ -1653,6 +1859,8 @@ const BasketballLabsApp = () => {
 					const { error: insErr } = await sb.from("basketball_games").insert(rows);
 					if (insErr) throw insErr;
 					setGames(list);
+					writeGamesSnapshot(session.user.id, list);
+					writePendingOps(session.user.id, []);
 					setDbError(null);
 				} catch (err) {
 					if (err instanceof SyntaxError) {
@@ -1667,6 +1875,10 @@ const BasketballLabsApp = () => {
 	};
 
 	const callAi = async (messages: ChatTurn[]) => {
+		if (typeof navigator !== "undefined" && !navigator.onLine) {
+			setChatError("AI Coach is unavailable while you're offline.");
+			return null;
+		}
 		setChatError(null);
 		setAiLoading(true);
 		try {
@@ -1719,6 +1931,10 @@ const BasketballLabsApp = () => {
 		e?.preventDefault();
 		const msg = chatInput.trim();
 		if (!msg || aiLoading) return;
+		if (typeof navigator !== "undefined" && !navigator.onLine) {
+			setChatError("AI Coach is unavailable while you're offline.");
+			return;
+		}
 		setChatInput("");
 		focusCoachChatInput();
 		const nextHistory: ChatTurn[] = [...chatMessages, { role: "user", content: msg }];
@@ -2110,12 +2326,20 @@ const BasketballLabsApp = () => {
 	);
 
 	const profileBackupRow = (
-		<div className="d-flex flex-wrap gap-2 align-items-center">
+		<div className="d-flex flex-column gap-2">
+			{!isOnline ? (
+				<p className="small mb-0" style={{ color: "#94a3b8", lineHeight: 1.5 }}>
+					Export and import are unavailable while you&apos;re offline. Connect to the internet to back up or
+					restore your log from a file.
+				</p>
+			) : null}
+			<div className="d-flex flex-wrap gap-2 align-items-center">
 			<Button
 				variant="outline-light"
 				size="sm"
 				className="flex-grow-1"
 				style={{ borderRadius: 10, borderColor: "rgba(248,250,252,0.2)", color: "#e2e8f0" }}
+				disabled={!isOnline}
 				onClick={exportGamesJson}
 			>
 				Export JSON
@@ -2125,6 +2349,7 @@ const BasketballLabsApp = () => {
 				size="sm"
 				className="flex-grow-1"
 				style={{ borderRadius: 10, borderColor: "rgba(248,250,252,0.2)", color: "#e2e8f0" }}
+				disabled={!isOnline}
 				onClick={() => importInputRef.current?.click()}
 			>
 				Import JSON
@@ -2136,12 +2361,22 @@ const BasketballLabsApp = () => {
 				className="d-none"
 				onChange={onImportJsonFile}
 			/>
+			</div>
 		</div>
 	);
 
 	const signOutHoops = useCallback(async () => {
+		const {
+			data: { session },
+		} = await getBasketballSupabase().auth.getSession();
+		if (session?.user?.id) clearHoopsOfflineStorage(session.user.id);
 		await getBasketballSupabase().auth.signOut();
 		setActiveTab("home");
+	}, []);
+
+	const goToCoachTab = useCallback(() => {
+		scrollHoopsShellToTop();
+		setActiveTab("coach");
 	}, []);
 
 	const shellPadding =
@@ -2244,6 +2479,65 @@ const BasketballLabsApp = () => {
 						role="alert"
 					>
 						{dbError}
+					</div>
+				)}
+				{!isOnline && (
+					<div
+						className="small d-flex gap-2"
+						style={{
+							background: "rgba(251, 191, 36, 0.12)",
+							borderRadius: 12,
+							color: "#fde68a",
+							border: "1px solid rgba(251, 191, 36, 0.28)",
+							boxSizing: "border-box",
+							flexShrink: 0,
+							alignItems: "flex-start",
+							padding: "10px 12px 12px",
+							marginBottom: 12,
+							overflow: "visible",
+							...(activeTab === "new-game"
+								? { marginTop: "calc(env(safe-area-inset-top, 0px) + 4px)" }
+								: {}),
+						}}
+						role="status"
+					>
+						<WifiOff
+							size={16}
+							strokeWidth={2.2}
+							className="flex-shrink-0"
+							style={{ marginTop: 2 }}
+							aria-hidden
+						/>
+						<span style={{ lineHeight: 1.45 }}>
+							You&apos;re offline.
+							{"\u00a0\u00a0"}
+							Expect some limitations.
+						</span>
+					</div>
+				)}
+				{syncNotice && isOnline && (
+					<div
+						className="small"
+						style={{
+							background: "rgba(52, 211, 153, 0.14)",
+							borderRadius: 12,
+							color: "#a7f3d0",
+							border: "1px solid rgba(52, 211, 153, 0.25)",
+							boxSizing: "border-box",
+							flexShrink: 0,
+							padding: "10px 12px 12px",
+							marginBottom: 12,
+							overflow: "hidden",
+							lineHeight: 1.45,
+							whiteSpace: "nowrap",
+							textOverflow: "ellipsis",
+							...(activeTab === "new-game"
+								? { marginTop: "calc(env(safe-area-inset-top, 0px) + 4px)" }
+								: {}),
+						}}
+						role="status"
+					>
+						{syncNotice}
 					</div>
 				)}
 
@@ -2446,8 +2740,10 @@ const BasketballLabsApp = () => {
 									background: HOME_CARD,
 									border: "1px solid rgba(255,255,255,0.1)",
 									boxShadow: "0 4px 16px rgba(0,0,0,0.35)",
+									opacity: isOnline ? 1 : 0.55,
+									cursor: isOnline ? "pointer" : "not-allowed",
 								}}
-								onClick={() => setActiveTab("coach")}
+								onClick={() => goToCoachTab()}
 							>
 								<div
 									style={{
@@ -2500,7 +2796,7 @@ const BasketballLabsApp = () => {
 											padding: 0,
 										}}
 									>
-										Chat with your log
+										{isOnline ? "Chat with your log" : "Needs internet"}
 									</div>
 								</div>
 							</button>
@@ -2633,18 +2929,20 @@ const BasketballLabsApp = () => {
 									</span>
 								</div>
 								<p style={{ color: "#ffffff", fontSize: "0.88rem", lineHeight: 1.5, marginBottom: 14 }}>
-									{games.length === 0
-										? "Log games to unlock AI Coach — ask questions using your stats and history."
-										: `Log ${HOOPS_AI_COACH_HOME_UNLOCK_GAMES - games.length} more game${
-												HOOPS_AI_COACH_HOME_UNLOCK_GAMES - games.length === 1 ? "" : "s"
-											} to unlock personalized improvement tips — then open AI Coach for deeper help.`}
+									{!isOnline
+										? "AI Coach and personalized improvement tips need an internet connection. You can still log and review games offline."
+										: games.length === 0
+											? "Log games to unlock AI Coach — ask questions using your stats and history."
+											: `Log ${HOOPS_AI_COACH_HOME_UNLOCK_GAMES - games.length} more game${
+													HOOPS_AI_COACH_HOME_UNLOCK_GAMES - games.length === 1 ? "" : "s"
+												} to unlock personalized improvement tips — then open AI Coach for deeper help.`}
 								</p>
 								<div className="d-flex justify-content-end">
 									<button
 										type="button"
 										className="btn btn-link p-0 text-decoration-none d-flex align-items-center gap-0"
 										style={{ color: HOME_RED, fontWeight: 700, fontSize: "0.88rem" }}
-										onClick={() => setActiveTab("coach")}
+										onClick={() => goToCoachTab()}
 									>
 										Discuss with AI Coach
 										<ChevronRight size={18} strokeWidth={2.5} aria-hidden />
@@ -2670,6 +2968,20 @@ const BasketballLabsApp = () => {
 										Improvements
 									</h2>
 								</div>
+								{!isOnline ? (
+									<div
+										style={{
+											...gameEntryCardStyle,
+											padding: "1rem 1.1rem",
+										}}
+									>
+										<p className="small mb-0" style={{ color: "#e5e7eb", lineHeight: 1.5 }}>
+											Personalized improvement tips are unavailable while you&apos;re offline. Connect to
+											the internet to see today&apos;s suggestions and use AI Coach.
+										</p>
+									</div>
+								) : (
+									<>
 								<p
 									className="small mb-0"
 									style={{ color: "#94a3b8", fontSize: "0.72rem", lineHeight: 1.45, marginBottom: 0 }}
@@ -2780,12 +3092,14 @@ const BasketballLabsApp = () => {
 										type="button"
 										className="btn btn-link p-0 text-decoration-none d-flex align-items-center gap-0"
 										style={{ color: HOME_RED, fontWeight: 700, fontSize: "0.88rem" }}
-										onClick={() => setActiveTab("coach")}
+										onClick={() => goToCoachTab()}
 									>
 										Discuss with AI Coach
 										<ChevronRight size={18} strokeWidth={2.5} aria-hidden />
 									</button>
 								</div>
+									</>
+								)}
 							</div>
 						)}
 					</>
@@ -2917,7 +3231,7 @@ const BasketballLabsApp = () => {
 									fontSize: "0.75rem",
 									padding: "0.2rem 0.5rem",
 								}}
-								disabled={aiLoading}
+								disabled={aiLoading || !isOnline}
 								onClick={() => {
 									setChatMessages([]);
 									setChatError(null);
@@ -2927,6 +3241,17 @@ const BasketballLabsApp = () => {
 							</Button>
 						</div>
 
+						{!isOnline ? (
+							<div style={{ ...hoopsCard(), marginBottom: 0 }}>
+								<div className="d-flex align-items-start gap-3">
+									<WifiOff size={22} strokeWidth={2.2} className="flex-shrink-0 mt-1" color="#fbbf24" aria-hidden />
+									<p className="small mb-0" style={{ color: "#e5e7eb", lineHeight: 1.55 }}>
+										AI Coach is unavailable while you&apos;re offline. Your game log is still on this
+										device; connect to the internet to chat, get tips, and sync changes to the cloud.
+									</p>
+								</div>
+							</div>
+						) : (
 						<div className="d-flex flex-column gap-3">
 							<section aria-label="Ask the coach">
 								<h3 style={hoopsListSectionHeadingStyle}>
@@ -3061,6 +3386,7 @@ const BasketballLabsApp = () => {
 								</ul>
 							</section>
 						</div>
+						)}
 					</>
 				)}
 
@@ -3438,10 +3764,7 @@ const BasketballLabsApp = () => {
 						</button>
 						<button
 							type="button"
-							onClick={() => {
-								scrollHoopsShellToTop();
-								setActiveTab("coach");
-							}}
+							onClick={() => goToCoachTab()}
 							style={{
 								flex: 1,
 								display: "flex",

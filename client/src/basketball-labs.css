@@ -99,7 +99,7 @@
     transparent 100%
   );
   border-bottom: none;
-  padding: calc(60px + env(safe-area-inset-top, 0px)) 1.1rem 14px;
+  padding: calc(40px + env(safe-area-inset-top, 0px)) 1.1rem 14px;
 }
 
 .hoops-edit-game-modal .modal-body {

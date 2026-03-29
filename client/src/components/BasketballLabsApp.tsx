@@ -390,8 +390,7 @@ function formatPlayerLogJsonForAiContext(games: BasketballGameStat[]): string {
 	].join("\n\n");
 }
 
-/** Hoops AI–style dark surfaces (see https://hoopsai-r9jhvcgb.manus.space/) */
-const HOOPS_ACCENT = "#fb923c";
+/** Hoops AI–style dark surfaces */
 const HOOPS_PAGE_BG = "#0A0A0B";
 
 /** New game top hero only — dark burgundy → transparent (page bg shows below). */
@@ -447,18 +446,10 @@ const inputHoops: React.CSSProperties = {
 	borderRadius: 12,
 };
 
-/** New game screen: no card chrome; inputs sit flush without borders. */
-const inputHoopsNewGame: React.CSSProperties = {
-	backgroundColor: "rgba(255, 255, 255, 0.06)",
-	color: "#f8fafc",
-	border: "none",
-	borderRadius: 10,
-	boxShadow: "none",
-};
 
 /** Open native date picker on full-field click (guarded for browsers without showPicker). */
-function openNativeDatePicker(input: HTMLInputElement) {
-	if (typeof input.showPicker === "function") {
+function openNativeDatePicker(input: HTMLElement | HTMLInputElement | HTMLTextAreaElement) {
+	if ("showPicker" in input && typeof input.showPicker === "function") {
 		try {
 			input.showPicker();
 		} catch {
@@ -3736,13 +3727,10 @@ const BasketballLabsApp = () => {
 									alignItems: "center",
 									justifyContent: "center",
 									flexShrink: 0,
-									boxShadow:
-										activeTab === "new-game"
-											? "0 4px 14px rgba(0, 0, 0, 0.45)"
-											: "0 3px 10px rgba(0, 0, 0, 0.35)",
+									boxShadow: "0 3px 10px rgba(0, 0, 0, 0.35)",
 									transition:
 										"box-shadow 0.52s cubic-bezier(0, 0, 0.2, 1), transform 0.45s cubic-bezier(0, 0, 0.2, 1)",
-									transform: activeTab === "new-game" ? "scale(1.06)" : "scale(1)",
+									transform: "scale(1)",
 								}}
 								aria-hidden
 							>

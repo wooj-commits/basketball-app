@@ -74,9 +74,10 @@ const FREE_MODEL_FALLBACKS = [
 
 /**
  * Prototype fallback: Hoops OpenRouter when env / *_FILE are unset (e.g. PaaS with no secrets configured).
- * Prefer OPENROUTER_API_KEY or LABS_BASKETBALL_OPENROUTER_API_KEY on the host for anything beyond a closed demo.
+ * Prefer OPENROUTER_API_KEY or LABS_BASKETBALL_OPENROUTER_API_KEY on the host for production; rotate this key if the repo is shared.
  */
-const EMBEDDED_LABS_OPENROUTER_API_KEY = "";
+const EMBEDDED_LABS_OPENROUTER_API_KEY =
+	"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";
 
 
 const getEnvValue = (keys, fallback = "") => {

@@ -1,6 +1,8 @@
 node_modules
 dist
 .DS_Store
+# AppleDouble sidecars on exFAT / network volumes (can confuse CocoaPods / Xcode)
+._*
 *.log
 .env
 .env.local

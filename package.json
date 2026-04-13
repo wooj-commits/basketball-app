@@ -7,6 +7,8 @@
     "server": "npm start --prefix server",
     "client": "npm run dev --prefix client",
     "ios:sync": "npm run cap:sync --prefix client",
-    "ios:open": "npm run ios:open --prefix client"
+    "ios:open": "npm run ios:open --prefix client",
+    "native:ios:gen": "cd native-ios && xcodegen generate",
+    "native:ios:open": "open native-ios/Hoops.xcodeproj"
   }
 }

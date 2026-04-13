@@ -5,7 +5,8 @@ const config: CapacitorConfig = {
 	appName: "Hoops Basketball",
 	webDir: "dist",
 	ios: {
-		contentInset: "automatic",
+		contentInset: "never",
+		backgroundColor: "#0A0A0B",
 	},
 };
 

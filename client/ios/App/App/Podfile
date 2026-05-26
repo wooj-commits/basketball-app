@@ -1,0 +1,11 @@
+#
+# Platform and project definitions for CocoaPods
+#
+platform :ios, '13.0'
+use_frameworks!
+
+target 'App' do
+  # Capacitor dependency for native iOS integration
+  pod 'Capacitor', '~> 5.0'
+  # Add other pods below as needed.
+end

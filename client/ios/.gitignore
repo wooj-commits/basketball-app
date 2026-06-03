@@ -1,6 +1,7 @@
 App/build
 App/Pods
 App/output
+App/MyHoopDay/public
 App/App/public
 DerivedData
 xcuserdata
@@ -9,5 +10,7 @@ xcuserdata
 capacitor-cordova-ios-plugins
 
 # Generated Config files
+App/MyHoopDay/capacitor.config.json
+App/MyHoopDay/config.xml
 App/App/capacitor.config.json
 App/App/config.xml

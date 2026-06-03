@@ -6,6 +6,7 @@ dist
 *.log
 .env
 .env.local
+.env.production
 .env.*.local
 
 # Capacitor iOS — regenerated with `pod install`; keep the Xcode project committed if you want

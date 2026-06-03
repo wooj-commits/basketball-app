@@ -78,6 +78,10 @@ Then rebuild: `npm run cap:sync` from `client` (or `npm run ios:sync` from the r
 
 Edit `client/capacitor.config.ts` (`appId`, `appName`) before shipping to TestFlight or the App Store.
 
+### Xcode Cloud
+
+See **[client/ios/App/XCODE_CLOUD.md](client/ios/App/XCODE_CLOUD.md)**. Set the workflow **scheme to `MyHoopDay`**, not `Pods-MyHoopDay` (App Store Connect → Xcode Cloud → Workflow → Edit). Use path `client/ios/App` and workspace `App.xcworkspace`.
+
 ## New GitHub repository
 
 1. Unzip this archive and `cd` into the project folder (`client/` and `server/` should be visible).
